@@ -1433,6 +1433,96 @@ b { font-weight: 800; }
 .ex12 .kpi > .card:not(.ph) b { font-size: 80px; }
 .ex12 .kpi .hl { grid-template-columns: 1fr; }
 .ex12 .kpi .hl .t { font-size: 36px; }
+
+/* 10 · video + concept diagram */
+.al10b { position: absolute; left: 96px; right: 96px; top: 214px; bottom: 76px; display: grid; grid-template-columns: 1150px 1fr; grid-template-rows: 647px 1fr; gap: 20px 24px; }
+.al10b .vd { margin: 0; position: relative; border-radius: 22px; overflow: hidden; border: 1.5px solid #DCE4F2; box-shadow: 0 22px 50px rgba(15, 35, 90, .12); background: #F6F9FD; }
+.al10b .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al10b .vd figcaption { position: absolute; right: 16px; bottom: 14px; padding: 6px 16px; border-radius: 99px; background: rgba(30, 58, 138, .9); color: #FFFFFF; font-size: 17px; font-weight: 700; }
+.al10b .cpt { padding: 24px 26px 20px; display: flex; flex-direction: column; }
+.al10b .cpt .h { font-size: 24px; font-weight: 800; color: var(--ink); }
+.al10b .cpt ol { flex: 1; margin-top: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+.al10b .cpt li { position: relative; display: grid; grid-template-columns: 46px 1fr 128px; align-items: center; gap: 14px; padding: 14px 0; }
+.al10b .cpt li + li::before { content: ""; position: absolute; left: 22px; top: -16px; height: 22px; border-left: 2.5px dashed #9AAAD0; }
+.al10b .cpt li > em { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #1E3A8A; color: #FFFFFF; font-style: normal; font-size: 22px; font-weight: 800; }
+.al10b .cpt li b { display: block; font-size: 23px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.al10b .cpt li div span { display: block; margin-top: 2px; font-size: 17px; font-weight: 600; color: var(--mute); }
+.al10b .sp { width: 128px; height: 60px; }
+.al10b .sp polyline { fill: none; stroke: #1E3A8A; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.al10b .sp circle { fill: #AAB4C8; }
+.al10b .ch { display: flex; gap: 6px; justify-content: flex-end; }
+.al10b .ch i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; font-style: normal; font-size: 16px; font-weight: 800; }
+.al10b i.z { background: #E3EAF6; color: #1E3A8A; } .al10b i.o { background: #F97316; color: #FFFFFF; } .al10b i.b { background: #2563EB; color: #FFFFFF; }
+.al10b .g4x { justify-self: end; display: grid; grid-template-columns: repeat(4, 20px); gap: 4px; }
+.al10b .g4x i { width: 20px; height: 20px; border-radius: 4px; }
+.al10b .out { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+.al10b .out i { padding: 3px 12px; border-radius: 99px; background: #EEF2FB; color: #6E7B96; font-style: normal; font-size: 15px; font-weight: 800; }
+.al10b .out i.on { background: #F97316; color: #FFFFFF; }
+.al10b .lg { display: flex; gap: 16px; padding-top: 12px; border-top: 1px solid #E3E9F4; font-size: 16px; font-weight: 700; color: var(--ink2); }
+.al10b .lg i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -1px; }
+.al10b .lg i.n { border: 3px solid #0EA5C6; } .al10b .lg i.a { background: #F97316; }
+.al10b .kpb { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 22px; background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); box-shadow: 0 14px 30px rgba(17, 40, 110, .22); }
+.al10b .kpb div { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.al10b .kpb div + div { border-left: 1px solid rgba(255, 255, 255, .18); }
+.al10b .kpb span { font-size: 19px; font-weight: 700; color: #C9D3EE; }
+.al10b .kpb b { font-size: 34px; font-weight: 800; color: #7FE6F5; letter-spacing: -.02em; }
+
+/* 12 · steps 2×2 + large real photo */
+.ex12 { display: grid; grid-template-columns: 1fr 820px; grid-template-rows: 1fr; gap: 26px; }
+.ex12 .pp { grid-column: 2; grid-row: 1; height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 26px; }
+.ex12 .pp li + li::before { display: none; }
+.ex12 .pp li { justify-content: center; }
+.ex12 .pp b { font-size: 33px; }
+.ex12 .pp span { font-size: 20px; }
+.ex12 .kpi { grid-column: 1; grid-row: 1; display: block; }
+.ex12 .kpi .ph { height: 100%; }
+.ex12 .kpi .ph img { object-position: 40% 50%; }
+.ex12 .kpi .ph figcaption { left: 22px; bottom: 22px; padding: 10px 22px; font-size: 22px; }
+
+/* 15 · awards ② + ③ */
+.pm15 { position: absolute; left: 96px; right: 96px; top: 222px; bottom: 76px; display: grid; grid-template-columns: 1fr 697px; grid-template-rows: 250px 1fr; gap: 24px 26px; }
+.pm15 .lg { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 34px; }
+.pm15 .lg .im { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.pm15 .lg .im img { height: 84px; width: auto; max-width: 520px; object-fit: contain; }
+.pm15 .lg .tg { display: flex; flex-direction: column; gap: 12px; }
+.pm15 .lg .tg span { padding: 12px 24px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 24px; font-weight: 800; text-align: center; }
+.pm15 .lg .tg span + span { background: #0EA5C6; color: #0B2466; }
+.pm15 .tv { grid-column: 1; grid-row: 2; margin: 0; position: relative; overflow: hidden; }
+.pm15 .tv img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; display: block; }
+.pm15 .vd { grid-column: 2; grid-row: 1 / 3; margin: 0; position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 22px 50px rgba(15, 35, 90, .18); }
+.pm15 .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm15 figcaption { position: absolute; left: 18px; bottom: 18px; padding: 9px 20px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 20px; font-weight: 700; }
+.pm15 figcaption { top: 18px; bottom: auto; }
+
+.al10c { position: absolute; left: 96px; right: 96px; top: 214px; bottom: 70px; display: grid; grid-template-columns: 632px 1fr; gap: 26px; }
+.al10c .vd { margin: 0; position: relative; height: 790px; border-radius: 24px; overflow: hidden; border: 1.5px solid #DCE4F2; box-shadow: 0 22px 50px rgba(15, 35, 90, .12); background: #F6F9FD; }
+.al10c .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al10c .vd figcaption { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: none; }
+.al10c .rt { height: 790px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; min-width: 0; }
+.al10c .a4q { margin: 0 !important; padding: 0 !important; width: 100% !important; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+.al10c .a4q li { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start; text-align: center; grid-template-columns: none !important; }
+.al10c .a4q li > * { grid-column: auto !important; grid-row: auto !important; }
+.al10c .a4q li { padding: 14px 8px 12px; gap: 4px; }
+.al10c .a4q li + li::before { left: -26px; font-size: 22px; }
+.al10c .a4q i { width: 58px; height: 58px; border-radius: 15px; }
+.al10c .a4q i svg { width: 36px; height: 36px; }
+.al10c .a4q b { font-size: 20px; letter-spacing: -.02em; }
+.al10c .a4q span { font-size: 14.5px; }
+.al10c .dg { padding: 14px 18px 8px; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.al10c .dg { overflow: hidden; }
+.al10c .dg .cnnsvg { width: 100%; height: 100%; }
+.al10c .bt { display: grid; grid-template-columns: 1fr 200px 200px; gap: 16px; }
+.al10c .pr { padding: 16px 24px; border-radius: 20px; background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); color: #FFFFFF; display: flex; align-items: center; gap: 22px; }
+.al10c .pr p { font-size: 18px; font-weight: 800; color: #C9D4F0; white-space: nowrap; }
+.al10c .pr ul { flex: 1; display: flex; justify-content: space-between; gap: 10px; }
+.al10c .pr li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.al10c .pr li span { font-size: 15px; font-weight: 700; color: #DCE4F8; white-space: nowrap; }
+.al10c .pr li b { font-size: 28px; font-weight: 800; color: #7FE6F5; line-height: 1.1; }
+.al10c .pr li.sum { padding-left: 18px; border-left: 1.5px solid rgba(255, 255, 255, .28); }
+.al10c .pr li.sum b { color: #FFFFFF; }
+.al10c .k { padding: 14px 20px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.al10c .k span { font-size: 16px; font-weight: 700; color: var(--mute); }
+.al10c .k b { font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: #1E3A8A; line-height: 1.1; }
 </style>
 </head>
 <body>
@@ -1663,24 +1753,33 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>최신 회로입니다. 24비트 로드셀 전용 ADC인 ADS1232 두 개로 로드셀 네 채널을 읽어, 수액백 네 개를 한 보드에서 동시에 잽니다.</p><p>뒷면의 ESP32-S3가 와이파이와 블루투스로 통신하면서 알고리즘을 기기 안에서 바로 돌리고, USB-C 충전 배터리와 부저를 넣어 콘센트 없는 병상에서도 현장 경보를 울립니다.</p></div>
 </section>
-<section data-time="32" class="slide" id="s-a4" data-sec="5" data-title="핵심 알고리즘 — 무게 신호를 4×4 그림으로, 경량 CNN이 판별">
+<section data-time="34" class="slide" id="s-a4" data-sec="5" data-title="핵심 알고리즘 — 무게 신호를 4×4 그림으로, 경량 CNN이 판별">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 05</span><b>기술 소개</b>핵심 알고리즘 · 4×4 상태 패턴 + 경량 CNN</p>
     <h2 class="ttl">무게 신호를 <em>4×4 그림</em>으로 바꿔 경량 CNN이 판별합니다</h2>
-    <div class="al10">
-      <figure class="vd"><video src="media/algo-4x4.mp4" poster="media/algo-4x4-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="알고리즘 과정 영상 — 1초마다 잰 무게를 칼만 필터로 거른 뒤 느림 −1 · 정상 0 · 빠름 +1로 바꾸고, 최근 16초를 4×4 그림으로 쌓아 경량 2D CNN이 정상 · 급속 · 폐색을 판별"></video></figure>
-      <div class="kp">
-        <div class="ncard"><span>모의 데이터 검증 정확도</span><b>97.3<small>%</small></b></div>
-        <div class="card"><span>판별 시간</span><b>5<small>초 이내</small></b></div>
-        <div class="card"><span>모델 크기</span><b>659<small>개</small></b><i>파라미터 · 약 10KB</i></div>
-        <div class="card"><span>실행 위치</span><b class="s">ESP32 칩</b><i>서버 없이 기기 안에서 추론</i></div>
+    <div class="al10c">
+      <figure class="vd"><video src="media/algo-4x4-v.mp4" poster="media/algo-4x4-v-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="알고리즘 과정 영상 — 1초마다 잰 무게를 칼만 필터로 거른 뒤 느림 −1 · 정상 0 · 빠름 +1로 바꾸고, 최근 16초를 4×4 그림으로 쌓아 경량 2D CNN이 정상 · 급속 · 폐색을 판별"></video><figcaption>판별 과정 영상</figcaption></figure>
+      <div class="rt">
+        <ol class="a4p a4q">
+        <li><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="30" width="32" height="10" rx="3"/><path d="M24 30V12M14 12h20M17 12l-5 10h10zM31 12l-5 10h10z"/></svg></i><b>무게 측정</b><span>로드셀 · 24비트 ADC</span></li>
+        <li><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36L28 26v12l-8 4V26z"/></svg></i><b>칼만 필터</b><span>1차 노이즈 제거</span></li>
+        <li><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16l-8 8 8 8M34 16l8 8-8 8"/><path d="M20 30h3M26 30h3M20 18h8"/></svg></i><b>상태 부호화</b><span>느림 −1 · 정상 0 · 빠름 +1</span></li>
+        <li><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M8 18.7h32M8 29.3h32M18.7 8v32M29.3 8v32"/></svg></i><b>4×4 패턴 이미지</b><span>연속 16개 상태</span></li>
+        <li><i><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="12" height="24" rx="2"/><rect x="22" y="16" width="9" height="16" rx="2"/><rect x="35" y="20" width="7" height="8" rx="2"/><path d="M18 24h4M31 24h4"/></svg></i><b>경량 2D CNN</b><span>정상 · 급속 · 폐색 판별</span></li>
+      </ol>
+        <div class="card dg"><svg class="cnnsvg" viewBox="10 -34 1330 504" role="img" aria-label="경량 2D CNN 구조 — 입력 4×4×1 상태 패턴, Conv2D 3×3 커널 8필터(4×4×8), Max-Pooling 2×2(2×2×8), Flatten 32, Dense 16, 출력 Dense 3 Softmax(정상·급속·폐색). 파라미터 Conv 80, Dense16 528, Dense3 51, 합계 659개."><defs><marker id="ca" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3F4A66"/></marker></defs><rect x="30" y="198.0" width="128" height="128" fill="#FFFFFF" stroke="#3F4A66" stroke-width="2"/><rect x="33.0" y="201.0" width="26.0" height="26.0" rx="3" fill="#E3E8F4"/><rect x="65.0" y="201.0" width="26.0" height="26.0" rx="3" fill="#E3E8F4"/><rect x="97.0" y="201.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="129.0" y="201.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="33.0" y="233.0" width="26.0" height="26.0" rx="3" fill="#E3E8F4"/><rect x="65.0" y="233.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="97.0" y="233.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="129.0" y="233.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="33.0" y="265.0" width="26.0" height="26.0" rx="3" fill="#E3E8F4"/><rect x="65.0" y="265.0" width="26.0" height="26.0" rx="3" fill="#E3E8F4"/><rect x="97.0" y="265.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="129.0" y="265.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="33.0" y="297.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="65.0" y="297.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="97.0" y="297.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="129.0" y="297.0" width="26.0" height="26.0" rx="3" fill="#0B2466"/><rect x="31" y="199.0" width="94.0" height="94.0" fill="none" stroke="#E07B2E" stroke-width="3" stroke-dasharray="6 4"/><text x="94" y="360" text-anchor="middle" font-size="19" font-weight="900" fill="#0F1A38">INPUT</text><text x="94" y="384" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">(4 × 4 × 1)</text><text x="94" y="406" text-anchor="middle" font-size="15" font-weight="600" fill="#7A84A0">16개 상태 패턴</text><rect x="363.0" y="166.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="354.0" y="175.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="345.0" y="184.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="336.0" y="193.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="327.0" y="202.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="318.0" y="211.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="309.0" y="220.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="300.0" y="229.5" width="128" height="128" fill="#C9D6F2" stroke="#4A5E91" stroke-width="1.4"/><path d="M332.0 229.5 V357.5M300 261.5 H428" stroke="#4A5E91" stroke-opacity=".45" stroke-width="1"/><path d="M364.0 229.5 V357.5M300 293.5 H428" stroke="#4A5E91" stroke-opacity=".45" stroke-width="1"/><path d="M396.0 229.5 V357.5M300 325.5 H428" stroke="#4A5E91" stroke-opacity=".45" stroke-width="1"/><text x="396" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">8 channels</text><text x="396" y="416" text-anchor="middle" font-size="16" font-weight="800" fill="#0B2466">(4 × 4 × 8)</text><path d="M126.0 198.0 L316.0 245.5" stroke="#E07B2E" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M126.0 294.0 L316.0 245.5" stroke="#E07B2E" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="316.0" cy="245.5" r="5" fill="#E07B2E"/><path d="M300 84 Q300 70 314 70 L385.5 70 Q395.5 70 395.5 58 Q395.5 70 405.5 70 L477 70 Q491 70 491 84" fill="none" stroke="#3F4A66" stroke-width="2.2"/><text x="396" y="48" text-anchor="middle" font-size="15" font-weight="600" fill="#7A84A0">same padding</text><text x="396" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">3 × 3 kernel · 8 filters</text><text x="396" y="6" text-anchor="middle" font-size="19" font-weight="900" fill="#0B2466" text-decoration="underline">Conv2D</text><rect x="673.0" y="198.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="664.0" y="207.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="655.0" y="216.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="646.0" y="225.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="637.0" y="234.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="628.0" y="243.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="619.0" y="252.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><rect x="610.0" y="261.5" width="64" height="64" fill="#DCE3F2" stroke="#4A5E91" stroke-width="1.4"/><path d="M642.0 261.5 V325.5M610 293.5 H674" stroke="#4A5E91" stroke-opacity=".45" stroke-width="1"/><text x="674" y="360" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">8 channels</text><text x="674" y="384" text-anchor="middle" font-size="16" font-weight="800" fill="#0B2466">(2 × 2 × 8)</text><rect x="302" y="231.5" width="60.0" height="60.0" fill="none" stroke="#0B2466" stroke-width="2.4"/><path d="M364.0 261.5 L626.0 277.5" stroke="#0B2466" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="626.0" cy="277.5" r="4.5" fill="#0B2466"/><path d="M610 84 Q610 70 624 70 L663.5 70 Q673.5 70 673.5 58 Q673.5 70 683.5 70 L723 70 Q737 70 737 84" fill="none" stroke="#3F4A66" stroke-width="2.2"/><text x="674" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">(2 × 2)</text><text x="674" y="26" text-anchor="middle" font-size="19" font-weight="900" fill="#0B2466" text-decoration="underline">Max-Pooling</text><rect x="830" y="137.0" width="46" height="250" rx="8" fill="#FBE3CC" stroke="#E07B2E" stroke-width="2"/><text x="859" y="262" text-anchor="middle" font-size="18" font-weight="800" fill="#A04E10" transform="rotate(-90 853.0 262)">Flatten · 32</text><path d="M745 262 L822 262" stroke="#3F4A66" stroke-width="2" marker-end="url(#ca)"/><text x="853" y="421" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">32 values</text><path d="M876 155 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 112" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 112 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 112 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 112 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 154" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 154 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 154 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 154 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 196" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 196 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 196 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 196 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 238" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 238 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 238 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 238 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 280" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 280 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 280 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 280 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 322" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 322 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 322 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 322 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 155 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 198 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 241 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 283 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 326 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M876 369 L1022 412" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 412 L1226 172" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 412 L1226 262" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><path d="M1058 412 L1226 352" stroke="#9AA7C7" stroke-opacity=".55" stroke-width="1"/><circle cx="1040" cy="112" r="17" fill="#1F9D63"/><circle cx="1040" cy="154" r="17" fill="#1F9D63"/><circle cx="1040" cy="196" r="17" fill="#1F9D63"/><circle cx="1040" cy="238" r="17" fill="#1F9D63"/><circle cx="1040" cy="280" r="17" fill="#1F9D63"/><circle cx="1040" cy="322" r="17" fill="#1F9D63"/><circle cx="1040" cy="412" r="17" fill="#1F9D63"/><text x="1040" y="374" text-anchor="middle" font-size="26" font-weight="900" fill="#1F9D63">⋮</text><text x="1040" y="458" text-anchor="middle" font-size="16" font-weight="800" fill="#0B2466">16 units</text><path d="M980 84 Q980 70 994 70 L1030.0 70 Q1040.0 70 1040.0 58 Q1040.0 70 1050.0 70 L1086 70 Q1100 70 1100 84" fill="none" stroke="#3F4A66" stroke-width="2.2"/><text x="1040" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">Dense 16</text><text x="1040" y="26" text-anchor="middle" font-size="19" font-weight="900" fill="#0B2466" text-decoration="underline">Fully-Connected</text><circle cx="1250" cy="172" r="23" fill="#1F9D63"/><text x="1288" y="179" text-anchor="start" font-size="21" font-weight="900" fill="#0F1A38">정상</text><circle cx="1250" cy="262" r="23" fill="#E07B2E"/><text x="1288" y="269" text-anchor="start" font-size="21" font-weight="900" fill="#0F1A38">급속</text><circle cx="1250" cy="352" r="23" fill="#E5484D"/><text x="1288" y="359" text-anchor="start" font-size="21" font-weight="900" fill="#0F1A38">폐색</text><text x="1270" y="458" text-anchor="middle" font-size="16" font-weight="900" fill="#0F1A38">OUTPUT</text><path d="M1215 84 Q1215 70 1229 70 L1262.5 70 Q1272.5 70 1272.5 58 Q1272.5 70 1282.5 70 L1316 70 Q1330 70 1330 84" fill="none" stroke="#3F4A66" stroke-width="2.2"/><text x="1272" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#3F4A66">Dense 3</text><text x="1272" y="26" text-anchor="middle" font-size="19" font-weight="900" fill="#0B2466" text-decoration="underline">Softmax</text><rect x="1400" y="70" width="290" height="330" rx="20" fill="#0B2466"/><text x="1545" y="112" text-anchor="middle" font-size="18" font-weight="800" fill="#C9D4F0">층별 파라미터</text><text x="1430" y="152" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF">Conv2D</text><text x="1660" y="152" text-anchor="end" font-size="20" font-weight="800" fill="#1CE8F2">80</text><text x="1430" y="192" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF">Max-Pooling</text><text x="1660" y="192" text-anchor="end" font-size="20" font-weight="800" fill="#1CE8F2">0</text><text x="1430" y="232" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF">Dense 16</text><text x="1660" y="232" text-anchor="end" font-size="20" font-weight="800" fill="#1CE8F2">528</text><text x="1430" y="272" text-anchor="start" font-size="18" font-weight="700" fill="#FFFFFF">Dense 3</text><text x="1660" y="272" text-anchor="end" font-size="20" font-weight="800" fill="#1CE8F2">51</text><path d="M1426 300 H1664" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/><text x="1430" y="338" text-anchor="start" font-size="19" font-weight="800" fill="#FFFFFF">합계</text><text x="1660" y="340" text-anchor="end" font-size="32" font-weight="900" fill="#1CE8F2">659개</text><text x="1545" y="378" text-anchor="middle" font-size="15" font-weight="700" fill="#C9D4F0">≈ 약 10KB · ESP32 실시간 추론</text></svg></div>
+        <div class="bt">
+          <div class="pr"><p>층별 파라미터</p><ul><li><span>Conv2D</span><b>80</b></li><li><span>Max-Pooling</span><b>0</b></li><li><span>Dense 16</span><b>528</b></li><li><span>Dense 3</span><b>51</b></li><li class="sum"><span>합계</span><b>659개</b></li></ul></div>
+          <div class="card k"><span>판별 정확도</span><b>97.3%</b></div>
+          <div class="card k"><span>판별 시간</span><b>5초 이내</b></div>
+        </div>
       </div>
     </div>
     <p class="pg">10</p>
   </div>
-  <div class="note" hidden><p>핵심 알고리즘을 영상으로 보겠습니다. 로드셀이 1초마다 무게를 재고, 칼만 필터로 흔들림을 걸러 냅니다. 무게가 줄어드는 속도를 평소와 비교해 느림은 −1, 정상은 0, 빠름은 +1로 바꿉니다.</p><p>최근 16초를 4×4 그림으로 쌓으면 순간 노이즈는 고립된 한 칸, 지속 이상은 뭉친 덩어리로 보입니다. 파라미터 659개짜리 경량 CNN이 이 모양을 보고 정상, 급속, 폐색을 5초 안에 판별하고, 칩 안에서 바로 알림을 보냅니다.</p></div>
+  <div class="note" hidden><p>핵심 알고리즘입니다. 위쪽 흐름처럼 로드셀이 무게를 재고 칼만 필터로 흔들림을 걸러 낸 뒤, 줄어드는 속도를 평소와 비교해 느림 −1, 정상 0, 빠름 +1로 바꿉니다.</p><p>최근 16개 상태를 4×4 그림으로 쌓으면, 왼쪽 영상처럼 순간 노이즈는 고립된 한 칸, 지속 이상은 뭉친 덩어리로 보입니다. 가운데 구조도의 경량 2D CNN, 파라미터 659개짜리 모델이 이 모양을 읽어 정상 · 급속 · 폐색을 5초 안에 판별합니다. 정확도는 97.3%입니다.</p></div>
 </section>
-<section data-time="24" class="slide" id="s-a5" data-sec="5" data-title="수액 이상 탐지 — 유형 구분과 스테이션 알림">
+<section data-time="26" class="slide" id="s-a5" data-sec="5" data-title="수액 이상 탐지 — 유형 구분과 스테이션 알림">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 05</span><b>기술 소개</b>수액 이상 탐지 · 이상 유형 구분 · 스테이션 알림</p>
     <h2 class="ttl">느림 · 빠름을 넘어 <em>무슨 이상인지</em> 구분해 알립니다</h2>
@@ -1698,7 +1797,7 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>그래서 느리다, 빠르다가 아니라 무슨 이상인지를 구분합니다. 투여 중단, 급속 감소, 역류와 외력, 잔량 부족, 폴대 전도, 기기 오프라인까지 여섯 가지입니다.</p><p>어느 병실 몇 번 병상인지 스테이션과 보호자 앱에 바로 뜨고, 시제품 실험에서 평균 2.3초 만에 감지했습니다.</p></div>
 </section>
-<section data-time="32" class="slide" id="s-exp" data-sec="6" data-title="간호학과와 함께 만든 데이터 — 2,000시간 학습 · 250회 현장 검증">
+<section data-time="28" class="slide" id="s-exp" data-sec="6" data-title="간호학과와 함께 만든 데이터 — 2,000시간 학습 · 250회 현장 검증">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>간호학과 협력 실험 · 학습 데이터 · 현장 검증</p>
     <h2 class="ttl">간호학과와 함께 <em>2,000시간</em> 학습하고, <em>250회</em> 현장 검증했습니다</h2>
@@ -1710,9 +1809,6 @@ b { font-weight: 800; }
         <li><i><svg viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="4"/><path d="M18 8V5h12v3"/><path d="M17 26l5 5 9-10"/></svg></i><p class="n">04 · 현장 테스트</p><b>동물병원 250회 검증</b><span>실제 병상 환경에서 반복 검증</span></li>
       </ol>
       <div class="kpi"><figure class="card ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 학생들과 함께한 실험 — 테이블 위 INFU RETRO 모듈"><figcaption>원광대 간호학과 학생들과 함께한 실험</figcaption></figure>
-        <div class="card"><b>2,000<small>시간</small></b><span>모의 데이터 학습</span></div>
-        <div class="card"><b>250<small>회</small></b><span>현장 데이터 검증</span></div>
-        <div class="ncard hl"><div><p class="k">현장 성과</p><p class="t">수의사 순회가 끝난 뒤<br><em>줄 빠짐을 먼저 발견</em></p><p class="s">사람이 없는 시간, 모듈이 먼저 감지</p></div></div>
       </div>
     </div>
     <p class="pg">12</p>
@@ -1753,31 +1849,19 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>성과입니다. 전국 73개 대학 149팀이 겨룬 청년 뉴턴 창의적종합설계경진대회에서 산업통상부장관상 최우수상을 받았습니다.</p></div>
 </section>
-<section data-time="16" class="slide" id="s-proof2" data-sec="6" data-title="성과 ② — 모두의창업 2R 진출 · U300 선발 · 지역 방송">
+<section data-time="26" class="slide" id="s-proof2" data-sec="6" data-title="성과 ② — 모두의창업 2R · U300 선발 · 방송 · 홍보 영상">
   <div class="frame">
-    <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>창업 프로그램 선발 · 지역 방송</p>
-    <h2 class="ttl">모두의창업 1기 2R 진출 · <em>학생 창업유망팀 U300</em> 최종 선발</h2>
-    <div class="pb15">
-      <div class="card lg"><img src="media/modu-logo.webp" alt="모두의창업"><img src="media/yumang300.png" alt="학생 창업유망팀 300+"><div class="tg"><span>1기 · 2R 진출</span><span>U300 최종 선발</span></div></div>
+    <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>창업 프로그램 선발 · 지역 방송 · 홍보 영상</p>
+    <h2 class="ttl">모두의창업 2R 진출 · <em>U300 최종 선발</em>, 방송과 홍보 영상까지</h2>
+    <div class="pm15">
+      <div class="card lg"><div class="im"><img src="media/modu-logo.webp" alt="모두의창업"><img src="media/yumang300.png" alt="학생 창업유망팀 300+"></div><div class="tg"><span>1기 · 2R 진출</span><span>U300 최종 선발</span></div></div>
       <figure class="card tv"><img src="media/tv-kwon.webp" alt="지역 방송 인터뷰 — 권용현, 링거 폴대 위에 끼우는 모듈형 제품 설명"><figcaption>지역 방송 인터뷰 · 대표 권용현</figcaption></figure>
+      <figure class="vd"><video src="media/modu-tv.mp4" poster="media/modu-tv-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="모두의창업 전북 홍보 영상 — AI 수액 모니터링 인퓨테크 권용현 청년예비창업자"></video><figcaption>모두의창업 전북 홍보 영상 · “AI 수액 모니터링”</figcaption></figure>
     </div>
-    <p class="src">출처: 모두의창업 · 학생 창업유망팀 300+ 선정 · 지역 방송 인터뷰 화면</p>
+    <p class="src">출처: 모두의창업 · 학생 창업유망팀 300+ 선정 · 지역 방송 인터뷰 화면 · 모두의창업 전북 홍보 영상</p>
     <p class="pg">15</p>
   </div>
-  <div class="note" hidden><p>모두의창업 1기 2라운드에 진출했고, 학생 창업유망팀 U300에 최종 선발됐습니다. 지역 방송 인터뷰로도 제품을 소개했습니다.</p></div>
-</section>
-<section data-time="16" class="slide" id="s-proof3" data-sec="6" data-title="성과 ③ — 모두의창업 전북 홍보 영상">
-  <div class="frame">
-    <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>모두의창업 전북 홍보 영상</p>
-    <h2 class="ttl">모두의창업 전북 홍보 영상 — <em>AI 수액 모니터링</em> 대표 사례</h2>
-    <div class="pc16">
-      <figure class="vd"><video src="media/modu-tv.mp4" poster="media/modu-tv-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="모두의창업 전북 홍보 영상 — AI 수액 모니터링 인퓨테크 권용현 청년예비창업자"></video></figure>
-      <div class="ncard q"><p class="k">모두의창업 전북 · 홍보 영상</p><p class="t">“AI 수액 모니터링”</p><p class="s">전북 대표 청년예비창업자로 소개</p></div>
-    </div>
-    <p class="src">출처: 모두의창업 전북 홍보 영상</p>
-    <p class="pg">16</p>
-  </div>
-  <div class="note" hidden><p>모두의창업 전북 홍보 영상에서는 AI 수액 모니터링을 하는 전북 대표 청년예비창업자로 소개됐습니다.</p></div>
+  <div class="note" hidden><p>모두의창업 1기 2라운드에 진출했고, 학생 창업유망팀 U300에 최종 선발됐습니다.</p><p>지역 방송 인터뷰와 모두의창업 전북 홍보 영상에서도 AI 수액 모니터링 대표 사례로 소개됐습니다.</p></div>
 </section>
 <section data-time="26" class="slide" id="s-market" data-sec="7" data-title="38만 병상, 모든 링거폴대가 우리의 시장입니다">
   <div class="frame">
@@ -1804,18 +1888,18 @@ b { font-weight: 800; }
       </div>
     </div>
     <p class="src">출처: 시장 추이 · TAM – Precedence Research, Infusion Pump Market(2026, CAGR 7.61% 2026–2035), 2025년 연평균 환율 1,422원 환산 · 병원 수 – 보건복지부(병원급 이상 4,265개소, 2025.2) · 일반병상 – 보건복지부 제3기 병상수급 기본시책(인구 천 명당 7.3개, 2021) × 인구 5,174만 ≈ 37.8만(추산) · SAM · SOM – 대당 25만 원(INFUTECH 사업계획서) 기준 하드웨어 매출, 유닛 수는 자체 목표</p>
-    <p class="pg">17</p>
+    <p class="pg">16</p>
   </div>
   <div class="note" hidden><p>시장입니다. 글로벌 인퓨전 펌프 시장은 약 25조 원, 연 7.6퍼센트씩 성장합니다. 국내 일반 병상 38만 개에 모듈을 붙이면 약 950억 원이고, 초기 3년은 전북 2차 병원에서 25억에서 38억 원을 목표로 합니다.</p></div>
 </section>
-<section data-time="32" class="slide" id="s-comp" data-sec="7" data-title="제품 비교 — 판매 · 개발 중인 수액 감시 제품과 INFU RETRO">
+<section data-time="34" class="slide" id="s-comp" data-sec="7" data-title="제품 비교 — 판매 · 개발 중인 수액 감시 제품과 INFU RETRO">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 07</span><b>시장 · 비즈니스 모델</b>제품 비교 · 판매 · 개발 중인 수액 감시 제품</p>
     <h2 class="ttl">폴대는 그대로, <em>4줄 동시 · 이상 유형까지</em> — 다른 제품과 비교</h2>
     <div class="cp17"><div class="c0"></div><div class="hd"><i><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="5"/><rect x="13" y="13" width="22" height="12" rx="2"/><circle cx="17" cy="32" r="2.5"/><circle cx="24" cy="32" r="2.5"/><circle cx="31" cy="32" r="2.5"/></svg></i><b>인퓨전 펌프</b><span>판매 중 · 중환자실 중심</span></div><div class="hd"><i><svg viewBox="0 0 48 48"><path d="M24 10v34"/><path d="M14 8h20"/><path d="M14 8v4M34 8v4"/><rect x="19" y="20" width="10" height="14" rx="2"/><path d="M16 44h16"/></svg></i><b>스마트 링거폴대</b><span>삼성전자 C랩 토킹폴 · 2017</span></div><div class="hd"><i><svg viewBox="0 0 48 48"><path d="M18 4h12v6H18z"/><path d="M16 10h16v22a8 8 0 0 1-16 0z"/><path d="M24 16v4"/><circle cx="24" cy="26" r="2.5"/><path d="M24 40v6"/><rect x="30" y="18" width="10" height="12" rx="2"/></svg></i><b>아이링거</b><span>신성티케이 · KIMES 2021</span></div><div class="hd"><i><svg viewBox="0 0 48 48"><path d="M18 4h12v6H18z"/><path d="M16 10h16v22a8 8 0 0 1-16 0z"/><path d="M24 16v4"/><circle cx="24" cy="26" r="2.5"/><path d="M24 40v6"/><rect x="30" y="18" width="10" height="12" rx="2"/></svg></i><b>DripAssist</b><span>Shift Labs · 美 FDA 2015</span></div><div class="hd me"><img src="media/mark-infuretro.png" alt="INFU RETRO"><span>INFUTECH · 2026 MVP</span></div><div class="c0">감지 방식</div><div class="cl">유량 제어 · 내부 센서</div><div class="cl">적외선 · 자이로</div><div class="cl">광센서 · 방울 계수</div><div class="cl">광센서 · 방울 계수</div><div class="cl me"><b>무게(로드셀) + AI</b></div><div class="c0">쓰던 폴대 · 수액세트</div><div class="cl"><i class="x">✕</i>전용 세트 · 장비</div><div class="cl"><i class="x">✕</i>폴대 일체형</div><div class="cl"><i class="y">●</i>점적통 부착</div><div class="cl"><i class="y">●</i>점적통 클립</div><div class="cl me"><i class="y">●</i><b>폴대 상단 끼움</b></div><div class="c0">1대가 보는 수액</div><div class="cl">1줄</div><div class="cl"><i class="u">—</i></div><div class="cl">1줄</div><div class="cl">1줄</div><div class="cl me"><b class="big">4줄 동시</b></div><div class="c0">가격 (1대)</div><div class="cl">약 100만 원+</div><div class="cl">개발 사례</div><div class="cl">미공개</div><div class="cl">약 $400</div><div class="cl me"><b class="big">25만 원</b></div><div class="c0">이상 유형 구분</div><div class="cl"><i class="p">▲</i>폐색 · 공기 경보</div><div class="cl"><i class="u">—</i></div><div class="cl"><i class="p">▲</i>속도 변화 · 미투여</div><div class="cl"><i class="p">▲</i>유속 변화 · 정지</div><div class="cl me"><i class="y">●</i><b>6가지 유형</b></div><div class="c0">원격 알림</div><div class="cl"><i class="p">▲</i>연동 모델 한정</div><div class="cl"><i class="u">—</i></div><div class="cl"><i class="y">●</i>IoT 알림</div><div class="cl"><i class="x">✕</i>기기 자체 경보</div><div class="cl me"><i class="y">●</i><b>스테이션 · 보호자 앱</b></div></div>
     <p class="lgd"><i class="y">●</i>지원 <i class="p">▲</i>일부 <i class="x">✕</i>미지원 <i class="u">—</i>공개 자료 미확인</p>
     <p class="src">출처: 펌프 – 국산 범용 인퓨전 펌프 국내 판매가 약 99만~121만 원(2026.11 검색) · 토킹폴 – 삼성전자 뉴스룸(2017, KIMES 2017 출품) · 아이링거 – 메디게이트뉴스(2021.11, KIMES 부산 출품) · DripAssist – Shift Labs 제품 정보(FDA 허가 2015.10), 가격은 문헌 보고치 · 비교 항목은 공개 자료 기준</p>
-    <p class="pg">18</p>
+    <p class="pg">17</p>
   </div>
   <div class="note" hidden><p>다른 제품과 비교해 보겠습니다. 인퓨전 펌프는 정밀하지만 100만 원이 넘고 1줄에 1대입니다. 삼성 토킹폴 같은 스마트 폴대는 폴대 자체를 바꿔야 하고, 아이링거나 미국 DripAssist 같은 광센서 제품은 점적통마다 하나씩 달아 방울을 셉니다.</p><p>INFU RETRO는 쓰던 폴대에 끼워 무게로 4줄을 동시에 보고, 25만 원에 이상 유형까지 구분해 스테이션으로 알립니다.</p></div>
 </section>
@@ -1842,7 +1926,7 @@ b { font-weight: 800; }
       </div>
     </div>
     <p class="src">출처: 펌프 가격 – 국산 범용 인퓨전 펌프(AMPALL IP-7700) 국내 온라인 판매가 약 99만~121만 원(2026.11 검색) · 보유 수량 · 유지보수 부담, 감시 전용 보완재 – INFUTECH 발명신고서(2026) · 판매가 25만 원 – INFUTECH 사업계획서 · 구독 조건 – 내부 기준 · 병상 배치는 개념도</p>
-    <p class="pg">19</p>
+    <p class="pg">18</p>
   </div>
   <div class="note" hidden><p>그렇다면 인퓨전 펌프가 있는데 왜 필요할까요? 저희는 펌프를 대체하지 않습니다.</p><p>펌프는 대당 100만 원 안팎이라 정밀 투여가 꼭 필요한 병상에만 쓰이고, 나머지 대부분의 병상은 간호사가 눈으로 확인합니다. INFU RETRO는 유량을 제어하지 않고 감시와 알림만 하는 25만 원 모듈로, 펌프가 닿지 않는 그 나머지 병상을 채웁니다.</p></div>
 </section>
@@ -1871,7 +1955,7 @@ b { font-weight: 800; }
       <p class="pill-n pr8-q">한 번 팔고 끝이 아니라 — 원가 회수 뒤 <em>병상마다 반복 매출(MRR)</em>이 쌓입니다</p>
     </div>
     <p class="src">출처: 판매가 · 원가 · 공헌이익률 – INFUTECH 사업계획서(2026) · 펌프 가격 – 국산 범용 인퓨전 펌프 국내 판매가 약 99만~121만 원(2026.11 검색) · 구독 요금은 기관 규모별 책정 중</p>
-    <p class="pg">20</p>
+    <p class="pg">19</p>
   </div>
   <div class="note" hidden><p>가격은 병상당 25만 원으로, 인퓨전 펌프의 4분의 1입니다. 유량 제어 없이 감시와 통지만 하기 때문에 펌프를 대체하지 않고, 펌프가 없는 병상을 채웁니다.</p><p>수익은 모듈 판매, 월 관리 구독, 공공 · 데이터 사업 세 갈래입니다.</p></div>
 </section>
@@ -1883,7 +1967,7 @@ b { font-weight: 800; }
       <div class="card bcd"><svg class="bmsvg" viewBox="-26 -4 1780 512" overflow="visible" role="img" aria-label="비즈니스 모델 구조도 — 생산 파트너가 모듈을 납품하고, INFUTECH가 의료기기 유통업체 ㈜에스케이엠엔엠에 모듈을 공급하면 유통업체가 병원에 대당 25만 원에 판매·설치합니다. INFUTECH는 병원에 관제 SaaS와 유지보수를 제공해 월 관리 구독료를 받고, 수액 투여 데이터로 AI를 고도화합니다. 공공·정부에는 관제 인프라와 데이터를 제공하고 보조금 사업과 연계합니다."><defs><marker id="ga" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1C3A8A"/></marker><marker id="gm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E5484D"/></marker><marker id="gd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F9D63"/></marker><linearGradient id="ghub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C3A8A"/><stop offset="1" stop-color="#0B2466"/></linearGradient><filter id="gsh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B2466" flood-opacity=".12"/></filter></defs><rect x="-14" y="76" width="1756" height="224" rx="30" fill="#F4F7FC"/><rect x="0" y="104" width="268" height="168" rx="22" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="1.6" filter="url(#gsh)"/><clipPath id="gp"><rect x="22" y="156.0" width="64" height="64" rx="14"/></clipPath><rect x="22" y="156.0" width="64" height="64" rx="14" fill="#FFFFFF"/><image href="media/pcb-real.webp" x="22" y="156.0" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#gp)"/><rect x="104" y="138.0" width="49" height="25" rx="12.5" fill="#6B7590"/><text x="129" y="156.0" text-anchor="middle" font-size="15" font-weight="850" fill="#FFFFFF">생산</text><text x="104" y="198.0" font-size="26" font-weight="850" fill="#0F1A38">생산 파트너</text><text x="104" y="228.0" font-size="17" font-weight="650" fill="#3F4A66">PCB · 금형 · 사출</text><rect x="438" y="88" width="312" height="200" rx="33" fill="none" stroke="#1CE8F2" stroke-opacity=".35" stroke-width="3"/><rect x="444" y="94" width="300" height="188" rx="28" fill="url(#ghub)" filter="url(#gsh)"/><clipPath id="ghc"><circle cx="594.0" cy="154" r="44"/></clipPath><circle cx="594.0" cy="154" r="44" fill="#FFFFFF"/><image href="media/product.png" x="553.0" y="114" width="82" height="123" preserveAspectRatio="xMidYMin meet" clip-path="url(#ghc)"/><circle cx="594.0" cy="154" r="44" fill="none" stroke="#1CE8F2" stroke-width="4"/><text x="594.0" y="234" text-anchor="middle" font-size="34" font-weight="900" fill="#FFFFFF" letter-spacing="1">INFUTECH</text><text x="594.0" y="264" text-anchor="middle" font-size="17" font-weight="700" fill="#C9D4F0">모듈 · 이상 감지 AI · 관제 SaaS</text><rect x="920" y="104" width="332" height="168" rx="22" fill="#FFF7EE" stroke="#DCE2EE" stroke-width="1.6" filter="url(#gsh)"/><clipPath id="gd1"><rect x="942" y="156.0" width="64" height="64" rx="14"/></clipPath><rect x="942" y="156.0" width="64" height="64" rx="14" fill="#E07B2E"/><g transform="translate(954.0 174.0)" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 3h22v18H1z"/><path d="M23 9h8l7 7v5H23z"/><circle cx="9" cy="24" r="4" fill="#E07B2E"/><circle cx="31" cy="24" r="4" fill="#E07B2E"/></g><rect x="1024" y="138.0" width="98" height="25" rx="12.5" fill="#E07B2E"/><text x="1073" y="156.0" text-anchor="middle" font-size="15" font-weight="850" fill="#FFFFFF">유통 파트너</text><text x="1024" y="198.0" font-size="26" font-weight="850" fill="#0F1A38">의료기기 유통업체</text><text x="1024" y="228.0" font-size="17" font-weight="650" fill="#3F4A66">㈜에스케이엠엔엠</text><rect x="1426" y="104" width="302" height="168" rx="22" fill="#EEF2FB" stroke="#DCE2EE" stroke-width="1.6" filter="url(#gsh)"/><clipPath id="gh1"><rect x="1448" y="156.0" width="64" height="64" rx="14"/></clipPath><rect x="1448" y="156.0" width="64" height="64" rx="14" fill="#0B2466"/><image href="media/ic-hosp.png" x="1448" y="156.0" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#gh1)"/><rect x="1530" y="138.0" width="83" height="25" rx="12.5" fill="#0B2466"/><text x="1572" y="156.0" text-anchor="middle" font-size="15" font-weight="850" fill="#FFFFFF">B2B 고객</text><text x="1530" y="198.0" font-size="26" font-weight="850" fill="#0F1A38">병원</text><text x="1530" y="228.0" font-size="17" font-weight="650" fill="#3F4A66">병상별 설치 · 관제</text><path d="M276 162 L436 162" stroke="#1C3A8A" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#ga)"/><rect x="304" y="146" width="104" height="32" rx="16" fill="#EEF2FB" stroke="#1C3A8A" stroke-opacity=".35" stroke-width="1.4"/><text x="356" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#1C3A8A">모듈 납품</text><path d="M436 218 L276 218" stroke="#E5484D" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#gm)"/><rect x="316" y="202" width="81" height="32" rx="16" fill="#FDEEEE" stroke="#E5484D" stroke-opacity=".35" stroke-width="1.4"/><text x="356" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#E5484D">제조비</text><path d="M752 162 L912 162" stroke="#1C3A8A" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#ga)"/><rect x="780" y="146" width="104" height="32" rx="16" fill="#EEF2FB" stroke="#1C3A8A" stroke-opacity=".35" stroke-width="1.4"/><text x="832" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#1C3A8A">모듈 공급</text><path d="M912 218 L752 218" stroke="#E5484D" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#gm)"/><rect x="780" y="202" width="104" height="32" rx="16" fill="#FDEEEE" stroke="#E5484D" stroke-opacity=".35" stroke-width="1.4"/><text x="832" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#E5484D">공급 대금</text><path d="M1260 162 L1418 162" stroke="#1C3A8A" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#ga)"/><rect x="1281" y="146" width="115" height="32" rx="16" fill="#EEF2FB" stroke="#1C3A8A" stroke-opacity=".35" stroke-width="1.4"/><text x="1339" y="168" text-anchor="middle" font-size="18" font-weight="800" fill="#1C3A8A">판매 · 설치</text><path d="M1418 218 L1260 218" stroke="#E5484D" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#gm)"/><rect x="1274" y="202" width="130" height="32" rx="16" fill="#FDEEEE" stroke="#E5484D" stroke-opacity=".35" stroke-width="1.4"/><text x="1339" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#E5484D">대당 25만 원</text><path d="M544 88 L544 22 L1637 22 L1637 96" stroke="#1C3A8A" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#ga)"/><rect x="1080" y="6" width="200" height="32" rx="16" fill="#EEF2FB" stroke="#1C3A8A" stroke-opacity=".35" stroke-width="1.4"/><text x="1180" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#1C3A8A">관제 SaaS · 유지보수</text><path d="M1517 96 L1517 62 L644 62 L644 88" stroke="#E5484D" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#gm)"/><rect x="1108" y="46" width="144" height="32" rx="16" fill="#FDEEEE" stroke="#E5484D" stroke-opacity=".35" stroke-width="1.4"/><text x="1180" y="68" text-anchor="middle" font-size="18" font-weight="800" fill="#E5484D">월 관리 구독료</text><path d="M1577 280 L1577 324 L674 324 L674 288" stroke="#1F9D63" stroke-width="4" fill="none" stroke-linejoin="round" stroke-dasharray="1 8" stroke-linecap="round" marker-end="url(#gd)"/><rect x="1167" y="308" width="265" height="32" rx="16" fill="#EAF7F0" stroke="#1F9D63" stroke-opacity=".35" stroke-width="1.4"/><text x="1300" y="330" text-anchor="middle" font-size="18" font-weight="800" fill="#1F9D63">수액 투여 데이터 → AI 고도화</text><rect x="840" y="362" width="330" height="118" rx="22" fill="#EDF8F2" stroke="#DCE2EE" stroke-width="1.6" filter="url(#gsh)"/><clipPath id="gg1"><rect x="862" y="392.0" width="58" height="58" rx="14"/></clipPath><rect x="862" y="392.0" width="58" height="58" rx="14" fill="#1F9D63"/><image href="media/ic-gov.png" x="862" y="392.0" width="58" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#gg1)"/><rect x="938" y="371.0" width="83" height="25" rx="12.5" fill="#1F9D63"/><text x="980" y="389.0" text-anchor="middle" font-size="15" font-weight="850" fill="#FFFFFF">B2G 고객</text><text x="938" y="431.0" font-size="26" font-weight="850" fill="#0F1A38">공공 · 정부</text><text x="938" y="461.0" font-size="17" font-weight="650" fill="#3F4A66">스마트 의료 인프라</text><path d="M614 288 L614 396 L832 396" stroke="#1C3A8A" stroke-width="2.8" fill="none" stroke-linejoin="round" marker-end="url(#ga)"/><rect x="670" y="380" width="121" height="32" rx="16" fill="#EEF2FB" stroke="#1C3A8A" stroke-opacity=".35" stroke-width="1.4"/><text x="731" y="402" text-anchor="middle" font-size="18" font-weight="800" fill="#1C3A8A">관제 인프라</text><path d="M832 448 L554 448 L554 288" stroke="#E5484D" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-dasharray="9 7" marker-end="url(#gm)"/><rect x="636" y="432" width="121" height="32" rx="16" fill="#FDEEEE" stroke="#E5484D" stroke-opacity=".35" stroke-width="1.4"/><text x="697" y="454" text-anchor="middle" font-size="18" font-weight="800" fill="#E5484D">보조금 사업</text><path d="M1450 384 L1494 384" stroke="#1C3A8A" stroke-width="2.8"/><text x="1506" y="390" font-size="17" font-weight="700" fill="#7A84A0">제품 · 서비스</text><path d="M1450 418 L1494 418" stroke="#E5484D" stroke-width="2.6" stroke-dasharray="9 7"/><text x="1506" y="424" font-size="17" font-weight="700" fill="#7A84A0">매출 · 비용</text><path d="M1450 452 L1494 452" stroke="#1F9D63" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><text x="1506" y="458" font-size="17" font-weight="700" fill="#7A84A0">데이터</text></svg></div>
     </div>
     <p class="src">출처: 유통 파트너 – ㈜에스케이엠엔엠 구매의향 및 사업협력 업무협약서(2026.10.11) · 구독 요금 – 내부 기준</p>
-    <p class="pg">21</p>
+    <p class="pg">20</p>
   </div>
   <div class="note" hidden><p>비즈니스 구조입니다. 생산 파트너가 PCB와 금형, 사출을 맡고, 저희는 모듈과 이상 감지 AI, 관제 SaaS를 공급합니다.</p><p>의료기기 유통업체가 병원에 대당 25만 원에 판매 · 설치하고, 병원은 월 관리 구독을 냅니다. 공공에는 관제 인프라로 연계하고, 수액 투여 데이터는 다시 AI 고도화로 돌아옵니다.</p></div>
 </section>
@@ -1905,7 +1989,7 @@ b { font-weight: 800; }
       </div>
     </div>
     <p class="src">출처: INFUTECH 사업계획서(2026) 원가 산출 — MOQ 10,000ea 기준 BOM 설계 · 판매가 25만 원 · 공헌이익률 68% · 단위: 만 원</p>
-    <p class="pg">22</p>
+    <p class="pg">21</p>
   </div>
   <div class="note" hidden><p>판매가 25만 원은 이렇게 나뉩니다. 제조 원가 3만 5천 원, 인증과 클라우드, A/S 같은 운영 비용 2만 원, 물류와 유통 수수료 2만 5천 원입니다.</p><p>대당 원가 8만 원을 빼면 17만 원, 68퍼센트가 남고, 원가를 회수한 뒤에는 월 관리 구독이 반복 매출로 쌓입니다.</p></div>
 </section>
@@ -1924,7 +2008,7 @@ b { font-weight: 800; }
       </div>
       <p class="pill-n dl9-q">유통사 2곳과 <em>약정 · 협약 1억 100만 원</em> — 생산 · 인허가 후 본계약으로</p>
     </div>
-    <p class="pg">23</p>
+    <p class="pg">22</p>
   </div>
   <div class="note" hidden><p>시장의 필요는 실제 협약으로 이어졌습니다. 의료기기 유통업체 에스케이엠엔엠과 5,000만 원 규모 구매의향 MOU를, 씨엔과는 KC 인증 후 공급하는 5,100만 원 규모 물품공급 약정을 맺었습니다. 합계 1억 100만 원입니다.</p><p>전남대학교와는 LOI를 체결해 실증 거점을 확보했고, 생산과 인허가를 마치면 본계약으로 이어 갑니다.</p></div>
 </section>
@@ -1943,11 +2027,11 @@ b { font-weight: 800; }
       <p class="pill-o rd10-q">설치 + 월간 관리 구독 · 유통사 판로 · 수액 데이터로 AI 고도화</p>
     </div>
     <p class="src">※ 일정 · 유닛 수는 INFUTECH 사업계획 목표 · 초기 3년 목표는 시장 규모 장표와 동일 기준(대당 25만 원)</p>
-    <p class="pg">24</p>
+    <p class="pg">23</p>
   </div>
   <div class="note" hidden><p>진입 계획입니다. 지금은 MVP와 모의 임상 검증을 마치고 유통 협약을 맺은 단계이고, 2027년에 KC 인증과 인허가를 받아 양산합니다.</p><p>초기 3년은 전북 2차 병원에서 시작해 호남권으로 넓히며 1만에서 1만 5천 유닛을 보급하고, 2030년부터 전국 일반 병상과 해외로 확장합니다.</p></div>
 </section>
-<section data-time="22" class="slide" id="s-impact" data-sec="10" data-title="순회 사이의 공백이 사라지면, 달라지는 세 가지">
+<section data-time="24" class="slide" id="s-impact" data-sec="10" data-title="순회 사이의 공백이 사라지면, 달라지는 세 가지">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 10</span><b>기대효과</b>지속가능발전 · 국가 AX 산업과의 연계</p>
     <h2 class="ttl">순회 사이의 공백이 사라지면, <em>병원과 사회가 달라집니다</em></h2>
@@ -1962,11 +2046,11 @@ b { font-weight: 800; }
       <p class="h">지속가능발전목표 SDGs</p>
       <span class="g g3"><b>3</b>건강과 웰빙</span><span class="g g8"><b>8</b>양질의 일자리 · 간호 업무 부담 경감</span><span class="g g9"><b>9</b>산업 · 혁신 · 인프라</span><span class="g g12"><b>12</b>지속가능한 소비 · 기존 폴대 재사용</span>
     </div>
-    <p class="pg">25</p>
+    <p class="pg">24</p>
   </div>
   <div class="note" hidden><p>기대효과입니다. 간호사는 단순 반복 확인에서 벗어나 위급 환자에게 집중하고, 환자와 보호자는 실시간 알림으로 안심할 수 있습니다.</p><p>사회적으로는 기존 병상에 AI 모니터링을 더하는 가장 쉬운 병원 AX이고, 기존 폴대를 버리지 않고 재사용해 지속가능발전목표의 건강, 양질의 일자리, 혁신, 지속가능한 소비에 기여합니다.</p></div>
 </section>
-<section data-time="28" class="slide" id="s-team" data-sec="11" data-title="TEAM WON SHOT 팀 소개 — 개발팀 · 임상팀">
+<section data-time="30" class="slide" id="s-team" data-sec="11" data-title="TEAM WON SHOT 팀 소개 — 개발팀 · 임상팀">
   <div class="frame">
     <p class="crumb"><span class="kk">Chapter 11</span><b>팀 소개</b>TEAM WON SHOT · 대표자 및 팀원</p>
     <div class="s18l">
@@ -1987,7 +2071,7 @@ b { font-weight: 800; }
         <li class="co"><div class="ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 협업"></div><p class="r">협력</p><b>원광대 간호학과</b><span>현장 피드백 · 모의 임상</span></li>
       </ul></div>
     </div>
-    <p class="pg">26</p>
+    <p class="pg">25</p>
   </div>
   <div class="note" hidden><p>팀 WON SHOT입니다. 저는 대표 권용현으로, 한양대학교 대학원 인공지능학과에서 연구하며 올해 산업통상부장관상, 작년 과학기술정보통신부 장관 표창을 받았습니다.</p><p>개발팀은 정익상이 알고리즘과 펌웨어를, 한우진이 3D 설계를, 최이지가 서버를, 한예린이 헬스케어 소프트웨어 검증을 맡고, 임상팀은 김은강이 임상병리 관점의 실증 설계를, 한별 어드바이저와 원광대 간호학과가 현장 실증을 함께합니다.</p></div>
 </section>

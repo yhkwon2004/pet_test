@@ -382,3 +382,171 @@ STARTUP_CSS += """
 .ex12 .kpi .hl { grid-template-columns: 1fr; }
 .ex12 .kpi .hl .t { font-size: 36px; }
 """
+
+# ───────── round 7: algorithm = video + concept diagram · experiment slide trimmed · awards ②③ merged ─────────
+_g = lambda pat: ''.join(f'<i class="{ {1: "o", -1: "b", 0: "z"}[v] }"></i>' for v in pat)
+secs['s-a4'] = '''<section class="slide" id="s-a4" data-sec="5" data-title="핵심 알고리즘 — 무게 신호를 4×4 그림으로, 경량 CNN이 판별">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 05</span><b>기술 소개</b>핵심 알고리즘 · 4×4 상태 패턴 + 경량 CNN</p>
+    <h2 class="ttl">무게 신호를 <em>4×4 그림</em>으로 바꿔 경량 CNN이 판별합니다</h2>
+    <div class="al10b">
+      <figure class="vd"><video src="media/algo-4x4.mp4" poster="media/algo-4x4-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="알고리즘 과정 영상 — 1초마다 잰 무게를 칼만 필터로 거른 뒤 느림 −1 · 정상 0 · 빠름 +1로 바꾸고, 최근 16초를 4×4 그림으로 쌓아 경량 2D CNN이 정상 · 급속 · 폐색을 판별"></video><figcaption>판별 과정 영상</figcaption></figure>
+      <div class="card cpt">
+        <p class="h">한눈에 보는 판별 원리</p>
+        <ol>
+          <li><em>1</em><div><b>무게 측정 · 필터</b><span>1초마다 무게, 흔들림 제거</span></div><svg class="sp" viewBox="0 0 120 56"><polyline points="6,10 30,15 54,20 70,24 90,38 114,50"/><circle cx="30" cy="9" r="3"/><circle cx="54" cy="26" r="3"/><circle cx="90" cy="34" r="3"/></svg></li>
+          <li><em>2</em><div><b>상태 부호화</b><span>평소 대비 느림 · 정상 · 빠름</span></div><span class="ch"><i class="b">−1</i><i class="z">0</i><i class="o">+1</i></span></li>
+          <li><em>3</em><div><b>4×4 패턴 이미지</b><span>최근 16초를 한 장의 그림으로</span></div><span class="g4x">''' + _g([0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1]) + '''</span></li>
+          <li><em>4</em><div><b>경량 CNN 판별</b><span>그림 모양으로 이상을 구분</span></div><span class="out"><i>정상</i><i class="on">급속</i><i>폐색</i></span></li>
+        </ol>
+        <p class="lg"><span><i class="n"></i>고립된 한 칸 = 순간 노이즈</span><span><i class="a"></i>뭉친 덩어리 = 지속 이상</span></p>
+      </div>
+      <div class="kpb"><div><span>모의 데이터 검증 정확도</span><b>97.3%</b></div><div><span>판별 시간</span><b>5초 이내</b></div><div><span>모델 크기</span><b>659개 · 10KB</b></div><div><span>실행 위치</span><b>ESP32 칩 안</b></div></div>
+    </div>
+    <p class="pg">10</p>
+  </div>
+  <div class="note" hidden><p>핵심 알고리즘입니다. 오른쪽 개념도 순서대로 보시면, 로드셀이 1초마다 무게를 재고 칼만 필터로 흔들림을 걸러 낸 뒤, 무게가 줄어드는 속도를 평소와 비교해 느림은 −1, 정상은 0, 빠름은 +1로 바꿉니다.</p><p>최근 16초를 4×4 그림으로 쌓으면 순간 노이즈는 고립된 한 칸, 지속 이상은 뭉친 덩어리로 보입니다. 영상처럼 파라미터 659개짜리 경량 CNN이 이 모양을 보고 정상, 급속, 폐색을 5초 안에 판별하고, 칩 안에서 바로 알림을 보냅니다.</p></div>
+</section>'''
+
+# 12 · keep the four steps + the real photo, larger
+s = secs['s-exp']
+s = re.sub(r'\s*<div class="card"><b>2,000.*?</div>\s*<div class="card"><b>250.*?</div>\s*<div class="ncard hl">.*?</div></div>', '', s, count=1, flags=re.S)
+secs['s-exp'] = s
+
+# 15 · awards ② + ③ in one slide
+secs['s-proof2'] = '''<section class="slide" id="s-proof2" data-sec="6" data-title="성과 ② — 모두의창업 2R · U300 선발 · 방송 · 홍보 영상">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>창업 프로그램 선발 · 지역 방송 · 홍보 영상</p>
+    <h2 class="ttl">모두의창업 2R 진출 · <em>U300 최종 선발</em>, 방송과 홍보 영상까지</h2>
+    <div class="pm15">
+      <div class="card lg"><div class="im"><img src="media/modu-logo.webp" alt="모두의창업"><img src="media/yumang300.png" alt="학생 창업유망팀 300+"></div><div class="tg"><span>1기 · 2R 진출</span><span>U300 최종 선발</span></div></div>
+      <figure class="card tv"><img src="media/tv-kwon.webp" alt="지역 방송 인터뷰 — 권용현, 링거 폴대 위에 끼우는 모듈형 제품 설명"><figcaption>지역 방송 인터뷰 · 대표 권용현</figcaption></figure>
+      <figure class="vd"><video src="media/modu-tv.mp4" poster="media/modu-tv-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="모두의창업 전북 홍보 영상 — AI 수액 모니터링 인퓨테크 권용현 청년예비창업자"></video><figcaption>모두의창업 전북 홍보 영상 · “AI 수액 모니터링”</figcaption></figure>
+    </div>
+    <p class="src">출처: 모두의창업 · 학생 창업유망팀 300+ 선정 · 지역 방송 인터뷰 화면 · 모두의창업 전북 홍보 영상</p>
+    <p class="pg">15</p>
+  </div>
+  <div class="note" hidden><p>모두의창업 1기 2라운드에 진출했고, 학생 창업유망팀 U300에 최종 선발됐습니다.</p><p>지역 방송 인터뷰와 모두의창업 전북 홍보 영상에서도 AI 수액 모니터링 대표 사례로 소개됐습니다.</p></div>
+</section>'''
+ORDER = [o for o in ORDER if o[0] != 's-proof3']
+del TIMES['s-proof3']
+TIMES.update({'s-proof2': 26, 's-a4': 34, 's-exp': 28, 's-comp': 34, 's-impact': 24, 's-team': 30, 's-a5': 26})
+assert sum(TIMES.values()) == 600, sum(TIMES.values())
+
+STARTUP_CSS += """
+/* 10 · video + concept diagram */
+.al10b { position: absolute; left: 96px; right: 96px; top: 214px; bottom: 76px; display: grid; grid-template-columns: 1150px 1fr; grid-template-rows: 647px 1fr; gap: 20px 24px; }
+.al10b .vd { margin: 0; position: relative; border-radius: 22px; overflow: hidden; border: 1.5px solid #DCE4F2; box-shadow: 0 22px 50px rgba(15, 35, 90, .12); background: #F6F9FD; }
+.al10b .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al10b .vd figcaption { position: absolute; right: 16px; bottom: 14px; padding: 6px 16px; border-radius: 99px; background: rgba(30, 58, 138, .9); color: #FFFFFF; font-size: 17px; font-weight: 700; }
+.al10b .cpt { padding: 24px 26px 20px; display: flex; flex-direction: column; }
+.al10b .cpt .h { font-size: 24px; font-weight: 800; color: var(--ink); }
+.al10b .cpt ol { flex: 1; margin-top: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+.al10b .cpt li { position: relative; display: grid; grid-template-columns: 46px 1fr 128px; align-items: center; gap: 14px; padding: 14px 0; }
+.al10b .cpt li + li::before { content: ""; position: absolute; left: 22px; top: -16px; height: 22px; border-left: 2.5px dashed #9AAAD0; }
+.al10b .cpt li > em { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #1E3A8A; color: #FFFFFF; font-style: normal; font-size: 22px; font-weight: 800; }
+.al10b .cpt li b { display: block; font-size: 23px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.al10b .cpt li div span { display: block; margin-top: 2px; font-size: 17px; font-weight: 600; color: var(--mute); }
+.al10b .sp { width: 128px; height: 60px; }
+.al10b .sp polyline { fill: none; stroke: #1E3A8A; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.al10b .sp circle { fill: #AAB4C8; }
+.al10b .ch { display: flex; gap: 6px; justify-content: flex-end; }
+.al10b .ch i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; font-style: normal; font-size: 16px; font-weight: 800; }
+.al10b i.z { background: #E3EAF6; color: #1E3A8A; } .al10b i.o { background: #F97316; color: #FFFFFF; } .al10b i.b { background: #2563EB; color: #FFFFFF; }
+.al10b .g4x { justify-self: end; display: grid; grid-template-columns: repeat(4, 20px); gap: 4px; }
+.al10b .g4x i { width: 20px; height: 20px; border-radius: 4px; }
+.al10b .out { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+.al10b .out i { padding: 3px 12px; border-radius: 99px; background: #EEF2FB; color: #6E7B96; font-style: normal; font-size: 15px; font-weight: 800; }
+.al10b .out i.on { background: #F97316; color: #FFFFFF; }
+.al10b .lg { display: flex; gap: 16px; padding-top: 12px; border-top: 1px solid #E3E9F4; font-size: 16px; font-weight: 700; color: var(--ink2); }
+.al10b .lg i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -1px; }
+.al10b .lg i.n { border: 3px solid #0EA5C6; } .al10b .lg i.a { background: #F97316; }
+.al10b .kpb { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 22px; background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); box-shadow: 0 14px 30px rgba(17, 40, 110, .22); }
+.al10b .kpb div { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.al10b .kpb div + div { border-left: 1px solid rgba(255, 255, 255, .18); }
+.al10b .kpb span { font-size: 19px; font-weight: 700; color: #C9D3EE; }
+.al10b .kpb b { font-size: 34px; font-weight: 800; color: #7FE6F5; letter-spacing: -.02em; }
+
+/* 12 · steps 2×2 + large real photo */
+.ex12 { display: grid; grid-template-columns: 1fr 820px; grid-template-rows: 1fr; gap: 26px; }
+.ex12 .pp { grid-column: 2; grid-row: 1; height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 26px; }
+.ex12 .pp li + li::before { display: none; }
+.ex12 .pp li { justify-content: center; }
+.ex12 .pp b { font-size: 33px; }
+.ex12 .pp span { font-size: 20px; }
+.ex12 .kpi { grid-column: 1; grid-row: 1; display: block; }
+.ex12 .kpi .ph { height: 100%; }
+.ex12 .kpi .ph img { object-position: 40% 50%; }
+.ex12 .kpi .ph figcaption { left: 22px; bottom: 22px; padding: 10px 22px; font-size: 22px; }
+
+/* 15 · awards ② + ③ */
+.pm15 { position: absolute; left: 96px; right: 96px; top: 222px; bottom: 76px; display: grid; grid-template-columns: 1fr 697px; grid-template-rows: 250px 1fr; gap: 24px 26px; }
+.pm15 .lg { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 34px; }
+.pm15 .lg .im { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.pm15 .lg .im img { height: 84px; width: auto; max-width: 520px; object-fit: contain; }
+.pm15 .lg .tg { display: flex; flex-direction: column; gap: 12px; }
+.pm15 .lg .tg span { padding: 12px 24px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 24px; font-weight: 800; text-align: center; }
+.pm15 .lg .tg span + span { background: #0EA5C6; color: #0B2466; }
+.pm15 .tv { grid-column: 1; grid-row: 2; margin: 0; position: relative; overflow: hidden; }
+.pm15 .tv img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; display: block; }
+.pm15 .vd { grid-column: 2; grid-row: 1 / 3; margin: 0; position: relative; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 22px 50px rgba(15, 35, 90, .18); }
+.pm15 .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm15 figcaption { position: absolute; left: 18px; bottom: 18px; padding: 9px 20px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 20px; font-weight: 700; }
+"""
+STARTUP_CSS += ".pm15 figcaption { top: 18px; bottom: auto; }\n"
+
+# ── round 8 · slide 10: portrait video + the original concept diagram (pipeline · CNN structure · params)
+_A4P = open(os.path.join(HERE, 'a4-pipeline.html'), encoding='utf-8').read().strip().replace('class="a4p"', 'class="a4p a4q"').replace('편차 → 느림 −1 · 정상 0 · 빠름 +1', '느림 −1 · 정상 0 · 빠름 +1')
+_A4D = open(os.path.join(HERE, 'a4-cnn.svg'), encoding='utf-8').read().strip().replace('viewBox="0 -34 1700 504"', 'viewBox="10 -34 1330 504"', 1)
+secs['s-a4'] = '''<section class="slide" id="s-a4" data-sec="5" data-title="핵심 알고리즘 — 무게 신호를 4×4 그림으로, 경량 CNN이 판별">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 05</span><b>기술 소개</b>핵심 알고리즘 · 4×4 상태 패턴 + 경량 CNN</p>
+    <h2 class="ttl">무게 신호를 <em>4×4 그림</em>으로 바꿔 경량 CNN이 판별합니다</h2>
+    <div class="al10c">
+      <figure class="vd"><video src="media/algo-4x4-v.mp4" poster="media/algo-4x4-v-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="알고리즘 과정 영상 — 1초마다 잰 무게를 칼만 필터로 거른 뒤 느림 −1 · 정상 0 · 빠름 +1로 바꾸고, 최근 16초를 4×4 그림으로 쌓아 경량 2D CNN이 정상 · 급속 · 폐색을 판별"></video><figcaption>판별 과정 영상</figcaption></figure>
+      <div class="rt">
+        ''' + _A4P + '''
+        <div class="card dg">''' + _A4D + '''</div>
+        <div class="bt">
+          <div class="pr"><p>층별 파라미터</p><ul><li><span>Conv2D</span><b>80</b></li><li><span>Max-Pooling</span><b>0</b></li><li><span>Dense 16</span><b>528</b></li><li><span>Dense 3</span><b>51</b></li><li class="sum"><span>합계</span><b>659개</b></li></ul></div>
+          <div class="card k"><span>판별 정확도</span><b>97.3%</b></div>
+          <div class="card k"><span>판별 시간</span><b>5초 이내</b></div>
+        </div>
+      </div>
+    </div>
+    <p class="pg">10</p>
+  </div>
+  <div class="note" hidden><p>핵심 알고리즘입니다. 위쪽 흐름처럼 로드셀이 무게를 재고 칼만 필터로 흔들림을 걸러 낸 뒤, 줄어드는 속도를 평소와 비교해 느림 −1, 정상 0, 빠름 +1로 바꿉니다.</p><p>최근 16개 상태를 4×4 그림으로 쌓으면, 왼쪽 영상처럼 순간 노이즈는 고립된 한 칸, 지속 이상은 뭉친 덩어리로 보입니다. 가운데 구조도의 경량 2D CNN, 파라미터 659개짜리 모델이 이 모양을 읽어 정상 · 급속 · 폐색을 5초 안에 판별합니다. 정확도는 97.3%입니다.</p></div>
+</section>'''
+
+STARTUP_CSS += r'''
+.al10c { position: absolute; left: 96px; right: 96px; top: 214px; bottom: 70px; display: grid; grid-template-columns: 632px 1fr; gap: 26px; }
+.al10c .vd { margin: 0; position: relative; height: 790px; border-radius: 24px; overflow: hidden; border: 1.5px solid #DCE4F2; box-shadow: 0 22px 50px rgba(15, 35, 90, .12); background: #F6F9FD; }
+.al10c .vd video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.al10c .vd figcaption { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); display: none; }
+.al10c .rt { height: 790px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; min-width: 0; }
+.al10c .a4q { margin: 0 !important; padding: 0 !important; width: 100% !important; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 30px; }
+.al10c .a4q li { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start; text-align: center; grid-template-columns: none !important; }
+.al10c .a4q li > * { grid-column: auto !important; grid-row: auto !important; }
+.al10c .a4q li { padding: 14px 8px 12px; gap: 4px; }
+.al10c .a4q li + li::before { left: -26px; font-size: 22px; }
+.al10c .a4q i { width: 58px; height: 58px; border-radius: 15px; }
+.al10c .a4q i svg { width: 36px; height: 36px; }
+.al10c .a4q b { font-size: 20px; letter-spacing: -.02em; }
+.al10c .a4q span { font-size: 14.5px; }
+.al10c .dg { padding: 14px 18px 8px; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.al10c .dg { overflow: hidden; }
+.al10c .dg .cnnsvg { width: 100%; height: 100%; }
+.al10c .bt { display: grid; grid-template-columns: 1fr 200px 200px; gap: 16px; }
+.al10c .pr { padding: 16px 24px; border-radius: 20px; background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); color: #FFFFFF; display: flex; align-items: center; gap: 22px; }
+.al10c .pr p { font-size: 18px; font-weight: 800; color: #C9D4F0; white-space: nowrap; }
+.al10c .pr ul { flex: 1; display: flex; justify-content: space-between; gap: 10px; }
+.al10c .pr li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.al10c .pr li span { font-size: 15px; font-weight: 700; color: #DCE4F8; white-space: nowrap; }
+.al10c .pr li b { font-size: 28px; font-weight: 800; color: #7FE6F5; line-height: 1.1; }
+.al10c .pr li.sum { padding-left: 18px; border-left: 1.5px solid rgba(255, 255, 255, .28); }
+.al10c .pr li.sum b { color: #FFFFFF; }
+.al10c .k { padding: 14px 20px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.al10c .k span { font-size: 16px; font-weight: 700; color: var(--mute); }
+.al10c .k b { font-size: 38px; font-weight: 800; letter-spacing: -.03em; color: #1E3A8A; line-height: 1.1; }
+'''
