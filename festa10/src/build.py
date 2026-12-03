@@ -217,6 +217,7 @@ ORDER = [('s-cover', 0), ('s-nurse', 1), ('s-safety', 1), ('s-gap', 1), ('s-need
 TIMES = {'s-cover': 15, 's-nurse': 30, 's-safety': 30, 's-gap': 45, 's-need': 12, 's-limits': 38, 's-interview': 36,
          's-product': 22, 's-demo': 28, 's-pcb': 32, 's-ai': 34, 's-patent': 40, 's-test': 32, 's-academic': 22,
          's-market': 34, 's-deal': 36, 's-road': 36, 's-impact': 38, 's-team': 28, 's-end': 12}
+exec(open(os.path.join(HERE, 'startup.py'), encoding='utf-8').read())
 out, n = [], 0
 for sid, sec in ORDER:
     s = re.sub(r'data-sec="\d+"', f'data-sec="{sec}"', secs[sid], count=1)
@@ -317,9 +318,9 @@ CSS = '''
 .rd10 .st li { font-size: 26px; padding-left: 22px; }
 .rd10 .st li::before { top: 15px; }
 '''
-head = head.replace('</style>', CSS + '</style>', 1)
-head = head.replace('<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 2026 공학페스티벌</title>', '<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 10분 발표</title>')
-tail = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '특허 · 실증', '시장 규모', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];", tail, count=1, flags=re.S)
+head = head.replace('</style>', CSS + STARTUP_CSS + '</style>', 1)
+head = head.replace('<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 2026 공학페스티벌</title>', '<title>TEAM WON SHOT — 지능형 수액 모니터링 링거 폴대 · 10분 발표</title>')
+tail = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '특허 · 실증', '시장 · 비즈니스 모델', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];", tail, count=1, flags=re.S)
 tail = re.sub(r"const APPX = \d+;", "const APPX = 13;", tail, count=1)
 open(DST, 'w', encoding='utf-8').write(head + '\n'.join(out) + tail)
 print('slides', len(out), 'main', n, 'time', sum(TIMES.values()))
