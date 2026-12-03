@@ -369,3 +369,16 @@ STARTUP_CSS += """
 .ue18 .g4 .c.p { border: 0 !important; background: linear-gradient(160deg, #1E3A8A, #13307E); box-shadow: inset 0 10px 0 var(--k), 0 16px 40px rgba(15, 35, 90, .16); }
 .ue18 .g4 .t i { display: inline-block; width: 18px; height: 18px; border-radius: 5px; background: var(--k); }
 """
+
+# ── 12 · real photo with the nursing students on the experiment slide ──
+secs['s-exp'] = secs['s-exp'].replace('<div class="kpi">', '<div class="kpi"><figure class="card ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 학생들과 함께한 실험 — 테이블 위 INFU RETRO 모듈"><figcaption>원광대 간호학과 학생들과 함께한 실험</figcaption></figure>', 1)
+secs['s-exp'] = re.sub(r'<img src="media/mod-mounted.webp"[^>]*>', '', secs['s-exp'], count=1)
+STARTUP_CSS += """
+.ex12 .kpi { grid-template-columns: 1.55fr 1fr 1fr 1.45fr; }
+.ex12 .kpi .ph { margin: 0; position: relative; overflow: hidden; }
+.ex12 .kpi .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.ex12 .kpi .ph figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 18px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 19px; font-weight: 700; }
+.ex12 .kpi > .card:not(.ph) b { font-size: 80px; }
+.ex12 .kpi .hl { grid-template-columns: 1fr; }
+.ex12 .kpi .hl .t { font-size: 36px; }
+"""
