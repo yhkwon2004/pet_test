@@ -200,3 +200,54 @@ STARTUP_CSS += """
 
 for sid, t in [('s-a4', '핵심 알고리즘 — 칼만 필터 + 4×4 패턴 이미지 + 경량 2D CNN'), ('s-a5', '수액 이상 탐지 — 유형 구분과 스테이션 알림')]:
     secs[sid] = re.sub(r'data-title="[^"]*"', f'data-title="{t}"', secs[sid], count=1)
+
+# ───────── design polish pass: one title line, one pill style, fuller layouts ─────────
+STARTUP_CSS += """
+/* 1. same title baseline on every content slide (main + promoted appendix) */
+.ttl, .ax .ttl { top: 104px; }
+.axk { top: 182px; }
+.ax .body { top: 240px; }
+
+/* 2. one takeaway-pill style (promo navy) */
+.pill-o, .pill-n { height: 76px; line-height: 76px; border: 0; border-radius: 99px; background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); color: #FFFFFF; font-size: 27px; font-weight: 700; letter-spacing: -.01em; box-shadow: 0 14px 30px rgba(17, 40, 110, .22); }
+.pill-o em, .pill-n em, .pill-o b, .pill-n b { font-style: normal; color: #7FE6F5; }
+
+/* 3. cards — one radius / border / shadow */
+.card { border-radius: 22px; border-color: #DCE4F2; box-shadow: 0 16px 40px rgba(15, 35, 90, .07); }
+.ncard { border-radius: 22px; }
+
+/* 4. fill the frame — slides that ended ~100px short */
+#s-nurse .s2 { height: 640px; }
+#s-nurse .s2 .big { font-size: 230px; }
+#s-nurse .s2 .bar { height: 88px; }
+#s-safety .s3 { height: 652px; }
+#s-gap .s4tl { height: 160px; }
+#s-gap .s4c { height: 470px; }
+#s-gap .s4c .ph { height: 168px; }
+#s-limits .s8 { height: 640px; }
+#s-limits .s8 .it b { font-size: 30px; } #s-limits .s8 .it span { font-size: 22px; }
+#s-market .s14 { height: 740px; }
+#s-road .rd10 { height: 660px; }
+
+/* 5. s-proof — wider video column so the broadcast subtitles are not cropped */
+#s-proof .pf9 { grid-template-columns: 1.22fr .95fr 1.03fr; }
+#s-proof .pf9 .c3 video { object-position: 50% 50%; }
+
+/* 6. s-impact — taller photos, SDG strip as a card band */
+#s-impact .s17 { height: 640px; }
+#s-impact .s17 .c .ph { height: 300px; }
+#s-impact .s17 .c .no { top: 268px; }
+#s-impact .s17 .c .tx { padding: 48px 34px 28px; gap: 10px; }
+#s-impact .s17 .c p { font-size: 22px; line-height: 1.55; }
+#s-impact .sdg { bottom: 66px; padding: 14px 22px; border-radius: 18px; background: #FFFFFF; border: 1.5px solid #DCE4F2; box-shadow: 0 12px 30px rgba(15, 35, 90, .06); justify-content: space-between; }
+
+/* 7. s-cost — right-bottom card reads as a callout */
+#s-cost .ct9 .be { border-left: 8px solid #0EA5C6; padding: 26px 34px; justify-content: center; }
+#s-cost .ct9 .be .h { font-size: 22px; font-weight: 800; color: #0EA5C6; letter-spacing: .02em; }
+#s-cost .ct9 .be .t { font-size: 32px; font-weight: 800; }
+#s-cost .ct9 .be .s { font-size: 20px; }
+"""
+STARTUP_CSS += """
+#s-a2 .a2k { background: linear-gradient(90deg, #13307E, #1E3A8A 55%, #1D4ED8); box-shadow: 0 14px 30px rgba(17, 40, 110, .22); }
+#s-a2 .a2k b { color: #7FE6F5; }
+"""
