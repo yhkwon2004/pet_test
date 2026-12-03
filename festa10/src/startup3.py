@@ -199,3 +199,20 @@ TIMES = {'s-cover': 12, 's-nurse': 24, 's-safety': 24, 's-gap': 40, 's-limits': 
          's-cost': 32, 's-deal': 28, 's-road': 22, 's-impact': 20, 's-team': 34, 's-end': 12}
 
 secs['s-a4'] = secs['s-a4'].replace('특허(A1)는 이중 트랙 신호처리 대상', '특허는 이중 트랙 신호처리 대상(2026.11 출원)')
+
+# ---------- round 3: cover badges removed · cost slide to the appendix · even spacing on the paper slide ----------
+secs['s-cover'] = re.sub(r'\s*<ul class="cvb">.*?</ul>', '', secs['s-cover'], count=1, flags=re.S)
+
+s = secs['s-cost']
+s = re.sub(r'<p class="crumb">.*?</p>', '<p class="crumb"><b>부록 A5</b>단위 경제성 · 제작비 · 유통 마진</p>', s, count=1, flags=re.S)
+s = re.sub(r'<p class="pg"([^>]*)>[^<]*</p>', lambda m: f'<p class="pg"{m.group(1)}>A5</p>', s, count=1)
+secs['s-cost'] = s
+ORDER = [o for o in ORDER if o[0] != 's-cost'] + [('s-cost', 13)]
+del TIMES['s-cost']
+TIMES.update({'s-price': 36, 's-bmcost': 40, 's-market': 32, 's-proof': 36, 's-deal': 32, 's-team': 38, 's-impact': 24, 's-road': 24})
+
+STARTUP_CSS += '''
+.pp9 .rc { align-self: center; height: 698px; justify-content: flex-start; gap: 22px; }
+.pp9 .rc > div { flex: 1; min-height: 0; }
+'''
+STARTUP_CSS += '#s-cost .crumb b { background: var(--nv); color: #FFFFFF; }\n'
