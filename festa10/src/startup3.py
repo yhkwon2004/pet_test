@@ -216,3 +216,17 @@ STARTUP_CSS += '''
 .pp9 .rc > div { flex: 1; min-height: 0; }
 '''
 STARTUP_CSS += '#s-cost .crumb b { background: var(--nv); color: #FFFFFF; }\n'
+
+# ---------- demo: re-cut with the clinical risks each alert guards against ----------
+secs['s-demo'] = '''<section class="slide" id="s-demo" data-sec="4" data-title="실제 시연 — 결합 · 투여 · 위험별 알림">
+  <div class="frame">
+    <p class="crumb"><b>제품 시연</b>결합 → 수액 투여 → 위험 상황별 앱 · 대시보드 알림</p>
+    <h2 class="ttl">실제 시연 — <em>공기색전 · 역류 · 막힘 · 급속 주입</em>, 먼저 알립니다</h2>
+    <div class="s9"><video src="media/demo-risk.mp4" poster="media/demo-risk-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="INFU RETRO 시연 영상 — 결합 후 유속 빠름(급속 주입), 유속 느림(줄 꺾임·막힘, 혈액 역류), 유속 정지(공기색전) 상황에서 앱과 대시보드 알림"></video></div>
+    <p class="src">※ 실제 환자 대신 수액 조절기로 유속 이상을 재현 · 위험 항목은 각 알림이 미리 막아 주는 임상 상황 · 영상 32초(반복 재생)</p>
+    <p class="pg">0</p>
+  </div>
+  <div class="note" hidden><p>실제 시연입니다. 쓰던 폴대에 끼우고 수액을 걸면 무게를 1초마다 잽니다.</p><p>조절기가 풀려 빨라지면 급속 주입 위험을 ‘유속 과다’로, 줄이 꺾이거나 막혀 느려지면 혈액 역류로 이어지기 전에 ‘유속 느림’으로, 수액이 떨어져 멈추면 공기가 들어가기 전에 ‘유속 정지’로, 스테이션과 휴대폰에 바로 알립니다.</p></div>
+</section>'''
+TIMES.update({'s-demo': 32, 's-a4': 34, 's-a5': 30, 's-market': 30})
+STARTUP_CSS += '#s-demo .s9 { left: calc(50% - 695px); right: auto; width: 1390px; height: 782px; bottom: auto; }\n'

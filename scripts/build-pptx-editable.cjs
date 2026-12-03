@@ -268,7 +268,9 @@ async function finish(file, media) {
         if (!/name="Media \d+"/.test(pic)) return pic; const c = (list[mi++] || {}).crop; if (!c) return pic;
         const f = v => Math.max(0, Math.round(v * 100000));
         if (!(f(c.l) || f(c.t) || f(c.r) || f(c.b))) return pic;
-        return pic.replace(/(<a:blip [^>]*?(?:\/>|>[\s\S]*?<\/a:blip>))/, `$1<a:srcRect l="${f(c.l)}" t="${f(c.t)}" r="${f(c.r)}" b="${f(c.b)}"/>`);
+        const rect = `<a:srcRect l="${f(c.l)}" t="${f(c.t)}" r="${f(c.r)}" b="${f(c.b)}"/>`;
+        if (/<a:srcRect\b[^>]*\/>/.test(pic)) return pic.replace(/<a:srcRect\b[^>]*\/>/, rect);   // one srcRect per picture
+        return pic.replace(/(<a:blip [^>]*?(?:\/>|>[\s\S]*?<\/a:blip>))/, `$1${rect}`);
       });
       let id = 3; const grp = id++, sub = id++;
       const calls = mediaIds.map(spid => `<p:par><p:cTn id="${id++}" presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="withEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:cmd type="call" cmd="playFrom(0.0)"><p:cBhvr><p:cTn id="${id++}" dur="1" fill="hold"/><p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl></p:cBhvr></p:cmd></p:childTnLst></p:cTn></p:par>`).join('');
