@@ -221,6 +221,7 @@ exec(open(os.path.join(HERE, 'startup.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup2.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup3.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup4.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'startup5.py'), encoding='utf-8').read())
 out, n = [], 0
 for sid, sec in ORDER:
     s = re.sub(r'data-sec="\d+"', f'data-sec="{sec}"', secs[sid], count=1)

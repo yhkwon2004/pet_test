@@ -1,0 +1,218 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Pretendard"; src: url("../fonts/PretendardVariable.woff2") format("woff2-variations"); font-weight: 100 900; }
+html, body { margin: 0; background: #F6F9FD; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1600" height="900"></canvas>
+<script>
+const W = 1600, H = 900, DUR = 16;
+const C = document.getElementById('c'), x = C.getContext('2d');
+const F = (w, s) => `${w} ${s}px Pretendard`;
+const NV = '#1E3A8A', AC = '#1D4ED8', CY = '#0EA5C6', TX = '#0F1B2D', SUB = '#4A5568', LN = '#DCE4F2';
+const OR = '#F97316', BL = '#2563EB', ZE = '#E3EAF6';
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const ez = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eo = p => 1 - Math.pow(1 - p, 3);
+const lerp = (a, b, p) => a + (b - a) * p;
+
+// 16 one-second samples: normal drip, one noise spike (#6), then rapid drop from #11
+const ST = [0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1];
+const RAW = [], FIL = [];
+let w = 420;
+for (let i = 0; i < 16; i++) {
+  const rate = i >= 10 ? 4.2 : 1.2;
+  w -= rate;
+  FIL.push(w);
+  const noise = [0.4,-0.5,0.3,-0.2,0.5,-3.6,0.4,-0.3,0.2,-0.4,0.3,-0.5,0.4,-0.2,0.3,-0.4][i];
+  RAW.push(w + noise);
+}
+
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function card(X, Y, w, h, fill = '#FFFFFF', stroke = LN) {
+  x.save(); x.shadowColor = 'rgba(15,35,90,.08)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+  rr(X, Y, w, h, 22); x.fillStyle = fill; x.fill(); x.restore();
+  if (stroke) { rr(X, Y, w, h, 22); x.lineWidth = 1.5; x.strokeStyle = stroke; x.stroke(); }
+}
+function txt(s, X, Y, font, color, align = 'left', base = 'alphabetic') { x.font = font; x.fillStyle = color; x.textAlign = align; x.textBaseline = base; x.fillText(s, X, Y); }
+const stCol = v => v > 0 ? OR : v < 0 ? BL : ZE;
+const stTxt = v => v > 0 ? '+1' : v < 0 ? '−1' : '0';
+
+// geometry
+const CH = { x: 60, y: 200, w: 700, h: 560 };          // chart card
+const PX = i => CH.x + 70 + i * 38.5, PY = v => CH.y + 150 + (420 - v) * 6.0; // sample positions
+const GR = { x: 830, y: 290, c: 76, g: 10 };              // 4x4 grid
+const cellXY = i => [GR.x + (i % 4) * (GR.c + GR.g), GR.y + Math.floor(i / 4) * (GR.c + GR.g)];
+
+function header(t) {
+  const steps = ['무게 측정 · 칼만 필터', '상태 부호화', '4×4 패턴 이미지', '경량 2D CNN 판별'];
+  const act = t < 4.6 ? (t < 3.2 ? 0 : 1) : t < 7.6 ? 2 : 3;
+  let X = 60;
+  steps.forEach((s, i) => {
+    x.font = F(800, 26); const tw = x.measureText(s).width + 92;
+    const on = i === act, done = i < act;
+    rr(X, 52, tw, 64, 32); x.fillStyle = on ? NV : '#FFFFFF'; x.fill();
+    x.lineWidth = 1.5; x.strokeStyle = on ? NV : LN; x.stroke();
+    x.beginPath(); x.arc(X + 34, 84, 18, 0, Math.PI * 2); x.fillStyle = on ? CY : done ? NV : '#EEF2FB'; x.fill();
+    txt(String(i + 1), X + 34, 85, F(800, 20), on ? NV : done ? '#FFFFFF' : NV, 'center', 'middle');
+    txt(s, X + 64, 85, F(800, 26), on ? '#FFFFFF' : done ? NV : '#8A96AE', 'left', 'middle');
+    X += tw;
+    if (i < 3) { txt('→', X + 22, 86, F(800, 30), done || on ? NV : '#B8C2D6', 'center', 'middle'); X += 44; }
+  });
+}
+
+function chart(t) {
+  card(CH.x, CH.y, CH.w, CH.h);
+  txt('수액 무게 (1초마다 측정)', CH.x + 34, CH.y + 52, F(800, 28), TX);
+  // legend
+  x.fillStyle = '#AAB4C8'; x.beginPath(); x.arc(CH.x + 420, CH.y + 43, 6, 0, 7); x.fill();
+  txt('측정값', CH.x + 434, CH.y + 51, F(600, 20), SUB);
+  x.strokeStyle = NV; x.lineWidth = 5; x.beginPath(); x.moveTo(CH.x + 520, CH.y + 43); x.lineTo(CH.x + 552, CH.y + 43); x.stroke();
+  txt('칼만 필터', CH.x + 562, CH.y + 51, F(600, 20), SUB);
+  // baseline expected slope band
+  const n = 16 * eo(seg(t, 0.2, 3.0));
+  // grid lines
+  x.strokeStyle = '#EEF2F8'; x.lineWidth = 1.5;
+  for (let k = 0; k < 5; k++) { const yy = CH.y + 120 + k * 72; x.beginPath(); x.moveTo(CH.x + 50, yy); x.lineTo(CH.x + CH.w - 30, yy); x.stroke(); }
+  // filtered line
+  x.save(); x.beginPath();
+  for (let i = 0; i < 16; i++) { if (i > n) break; const p = Math.min(1, n - i); const X = PX(i), Y = PY(FIL[i]);
+    if (i === 0) x.moveTo(X, Y); else { const X0 = PX(i - 1), Y0 = PY(FIL[i - 1]); x.lineTo(lerp(X0, X, p), lerp(Y0, Y, p)); } }
+  x.strokeStyle = NV; x.lineWidth = 5; x.lineJoin = 'round'; x.stroke(); x.restore();
+  // raw points
+  for (let i = 0; i < 16; i++) { const a = cl(n - i + 1); if (a <= 0) continue;
+    x.globalAlpha = a; x.fillStyle = '#AAB4C8'; x.beginPath(); x.arc(PX(i), PY(RAW[i]), 7, 0, 7); x.fill(); x.globalAlpha = 1; }
+  // rapid zone annotation
+  const za = seg(t, 2.4, 2.9);
+  if (za > 0) { x.globalAlpha = za * (1 - seg(t, 7.4, 7.9));
+    rr(PX(10) - 18, CH.y + 92, PX(15) - PX(10) + 36, 380, 14); x.fillStyle = 'rgba(249,115,22,.08)'; x.fill();
+    txt('평소보다 빠르게 감소', (PX(10) + PX(15)) / 2, CH.y + 118, F(800, 20), OR, 'center');
+    x.globalAlpha = 1; }
+  const ca = seg(t, 3.1, 4.4);
+  if (ca > 0) { x.globalAlpha = ca * (1 - seg(t, 4.6, 5.2));
+    txt('편차 → 느림 −1 · 정상 0 · 빠름 +1', CH.x + 34, CH.y + CH.h - 92, F(700, 20), SUB); x.globalAlpha = 1; }
+  txt('t (초)', CH.x + CH.w - 40, CH.y + CH.h - 22, F(600, 18), '#8A96AE', 'right');
+}
+
+function chips(t) {
+  const ca = seg(t, 3.1, 4.4);
+  for (let i = 0; i < 16; i++) {
+    const p = eo(cl((ca * 16 - i) / 2));
+    if (p <= 0) continue;
+    const fly = ez(seg(t, 4.6 + i * 0.12, 5.6 + i * 0.12));
+    const sx = PX(i) - 16, sy = CH.y + CH.h - 72;
+    const [gx, gy] = cellXY(i);
+    const X = lerp(sx, gx, fly), Y = lerp(sy, gy, fly), S = lerp(32, GR.c, fly);
+    x.globalAlpha = p; rr(X, Y, S, S, lerp(8, 14, fly)); x.fillStyle = stCol(ST[i]); x.fill();
+    txt(stTxt(ST[i]), X + S / 2, Y + S / 2 + 1, F(800, lerp(16, 30, fly)), ST[i] ? '#FFFFFF' : NV, 'center', 'middle');
+    x.globalAlpha = 1;
+  }
+}
+
+function grid(t) {
+  const a = seg(t, 4.4, 4.9);
+  if (a <= 0) return;
+  x.globalAlpha = a;
+  card(GR.x - 30, GR.y - 90, 4 * GR.c + 3 * GR.g + 60, 4 * GR.c + 3 * GR.g + 210);
+  txt('최근 16초 → 4×4 그림', GR.x - 4, GR.y - 40, F(800, 26), TX);
+  for (let i = 0; i < 16; i++) { const [X, Y] = cellXY(i); rr(X, Y, GR.c, GR.c, 14); x.lineWidth = 2; x.setLineDash([6, 6]); x.strokeStyle = '#C9D3E6'; x.stroke(); x.setLineDash([]); }
+  x.globalAlpha = 1;
+  // annotations
+  const an = seg(t, 6.6, 7.1) * (1 - seg(t, 11.6, 12));
+  if (an > 0) {
+    x.globalAlpha = an;
+    const [nx, ny] = cellXY(5);
+    x.lineWidth = 4; x.strokeStyle = CY; rr(nx - 6, ny - 6, GR.c + 12, GR.c + 12, 18); x.stroke();
+    const [bx, by] = cellXY(10);
+    rr(bx - 6, by - 6, 2 * GR.c + GR.g + 12, 2 * GR.c + GR.g + 12, 18); x.strokeStyle = OR; x.stroke();
+    const yb = GR.y + 4 * GR.c + 3 * GR.g + 40;
+    x.fillStyle = CY; x.beginPath(); x.arc(GR.x + 8, yb - 7, 8, 0, 7); x.fill();
+    txt('고립된 한 칸 = 순간 노이즈', GR.x + 24, yb, F(700, 20), TX);
+    x.fillStyle = OR; x.beginPath(); x.arc(GR.x + 8, yb + 27, 8, 0, 7); x.fill();
+    txt('뭉친 덩어리 = 지속 이상', GR.x + 24, yb + 34, F(700, 20), TX);
+    x.globalAlpha = 1;
+  }
+}
+
+function cnn(t) {
+  const a = seg(t, 7.6, 8.1);
+  if (a <= 0) return;
+  // 3x3 filter sweeping (with padding: 4x4 positions)
+  const sw = seg(t, 8.0, 10.4);
+  if (sw > 0 && sw < 1) {
+    const k = Math.min(15, Math.floor(sw * 16)), r = Math.floor(k / 4), c = k % 4;
+    const st = GR.c + GR.g;
+    const X = GR.x + (c - 1) * st - 4, Y = GR.y + (r - 1) * st - 4;
+    x.save(); x.beginPath(); x.rect(GR.x - 8, GR.y - 8, 4 * st + 6, 4 * st + 6); x.clip();
+    rr(X, Y, 3 * st - GR.g + 8, 3 * st - GR.g + 8, 16); x.fillStyle = 'rgba(29,78,216,.12)'; x.fill(); x.lineWidth = 5; x.strokeStyle = AC; x.stroke();
+    x.restore();
+  }
+  const X0 = 1200;
+  x.globalAlpha = a;
+  card(X0, 200, 340, 560, NV, null);
+  txt('경량 2D CNN', X0 + 30, 250, F(800, 28), '#FFFFFF');
+  txt('파라미터 659개 · 약 10KB', X0 + 30, 284, F(600, 19), '#AFC0E6');
+  // layer blocks
+  const L = [['Conv2D 3×3 · 8', 80], ['Max-Pool 2×2', 0], ['Dense 16', 528], ['Dense 3 · Softmax', 51]];
+  L.forEach(([s], i) => {
+    const p = eo(seg(t, 8.2 + i * 0.45, 8.6 + i * 0.45));
+    x.globalAlpha = a * p;
+    rr(X0 + 30, 312 + i * 52, 280, 42, 10); x.fillStyle = 'rgba(255,255,255,.10)'; x.fill();
+    x.fillStyle = CY; rr(X0 + 30, 312 + i * 52, 8 * p + 0.01, 42, 4); x.fill();
+    txt(s, X0 + 50, 340 + i * 52, F(700, 20), '#FFFFFF');
+  });
+  x.globalAlpha = 1;
+  // flow arrow grid -> cnn
+  const fa = seg(t, 8.0, 8.6);
+  if (fa > 0) { x.globalAlpha = fa; x.strokeStyle = NV; x.lineWidth = 4; const yA = 470;
+    x.beginPath(); x.moveTo(1170 - 20, yA); x.lineTo(1170 - 20 + 26 * fa, yA); x.stroke();
+    x.fillStyle = NV; x.beginPath(); x.moveTo(1184, yA); x.lineTo(1172, yA - 9); x.lineTo(1172, yA + 9); x.fill(); x.globalAlpha = 1; }
+  // outputs
+  const O = [['정상', 4, '#22C55E', [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]], ['급속', 93, OR, [0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]], ['폐색', 3, BL, [0,0,0,0,0,0,0,0,0,0,-1,-1,-1,-1,-1,-1]]];
+  const ob = seg(t, 10.2, 11.6);
+  O.forEach(([nm, pc, col, pat], i) => {
+    const Y = 532 + i * 70, oa = seg(t, 9.9 + i * 0.1, 10.3 + i * 0.1);
+    if (oa <= 0) return;
+    x.globalAlpha = a * oa;
+    // mini prototype pattern
+    for (let j = 0; j < 16; j++) { const v = pat[j]; rr(X0 + 30 + (j % 4) * 13, Y + Math.floor(j / 4) * 13, 11, 11, 2); x.fillStyle = v > 0 ? OR : v < 0 ? '#5B8DEF' : 'rgba(255,255,255,.28)'; x.fill(); }
+    txt(nm, X0 + 100, Y + 34, F(800, 24), '#FFFFFF');
+    rr(X0 + 160, Y + 14, 110, 26, 13); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill();
+    const bw = 110 * (pc / 100) * eo(ob);
+    if (bw > 0.5) { rr(X0 + 160, Y + 14, bw, 26, 13); x.fillStyle = col; x.fill(); }
+    txt(Math.round(pc * eo(ob)) + '%', X0 + 318, Y + 35, F(800, 20), i === 1 ? '#FFFFFF' : '#AFC0E6', 'right');
+    x.globalAlpha = 1;
+  });
+}
+
+function verdict(t) {
+  const a = eo(seg(t, 11.8, 12.6));
+  if (a <= 0) return;
+  const Y = lerp(900, 790, a);
+  x.globalAlpha = a;
+  x.save(); x.shadowColor = 'rgba(15,35,90,.18)'; x.shadowBlur = 40; x.shadowOffsetY = 14;
+  rr(60, Y, 1480, 88, 44); const g = x.createLinearGradient(60, 0, 1540, 0); g.addColorStop(0, '#13307E'); g.addColorStop(.55, NV); g.addColorStop(1, AC); x.fillStyle = g; x.fill(); x.restore();
+  x.fillStyle = OR; x.beginPath(); x.arc(112, Y + 44, 16, 0, 7); x.fill();
+  txt('!', 112, Y + 46, F(900, 22), '#FFFFFF', 'center', 'middle');
+  txt('급속 감소 감지 — 3번 병상 · 스테이션과 보호자 앱에 즉시 알림', 146, Y + 54, F(800, 32), '#FFFFFF');
+  txt('판별 5초 이내 · ESP32 칩 안에서 추론', 1500, Y + 53, F(700, 24), '#7FE6F5', 'right');
+  x.globalAlpha = 1;
+}
+
+window.draw = function (t) {
+  x.clearRect(0, 0, W, H);
+  const bg = x.createRadialGradient(1040, 270, 50, 1040, 270, 1300); bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(.55, '#F6F9FD'); bg.addColorStop(1, '#EAF0F8');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(30,58,138,.035)'; x.lineWidth = 1;
+  for (let i = 0; i < W; i += 48) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+  for (let i = 0; i < H; i += 48) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
+  const fade = 1 - seg(t, 15.4, 16);
+  x.globalAlpha = 1;
+  header(t); chart(t); grid(t); chips(t); cnn(t); verdict(t);
+  x.globalAlpha = 1;
+  if (fade < 1) { x.globalAlpha = 1 - fade; x.fillStyle = bg; x.fillRect(0, 0, W, H); x.globalAlpha = 1; header(0); }
+};
+window.ready = document.fonts.load('800 20px Pretendard').then(() => document.fonts.load('600 20px Pretendard')).then(() => { draw(0); return true; });
+</script></body></html>
