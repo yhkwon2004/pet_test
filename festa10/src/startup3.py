@@ -230,3 +230,6 @@ secs['s-demo'] = '''<section class="slide" id="s-demo" data-sec="4" data-title="
 </section>'''
 TIMES.update({'s-demo': 32, 's-a4': 34, 's-a5': 30, 's-market': 30})
 STARTUP_CSS += '#s-demo .s9 { left: calc(50% - 695px); right: auto; width: 1390px; height: 782px; bottom: auto; }\n'
+# demo cut without intro / closing cards (23 s)
+secs['s-demo'] = secs['s-demo'].replace('영상 32초(반복 재생)', '영상 23초(반복 재생)')
+TIMES.update({'s-demo': 26, 's-a4': 36, 's-a5': 32, 's-market': 32})

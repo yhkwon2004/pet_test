@@ -1340,12 +1340,12 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>그래서 만든 것이 INFU RETRO입니다. 쓰던 링거폴대 위에 끼우기만 하면 됩니다.</p><p>오른쪽 영상처럼 모듈이 폴대 상단에 결합되고, 갈고리에 수액백을 걸면 바로 측정을 시작합니다.</p></div>
 </section>
-<section data-time="32" class="slide" id="s-demo" data-sec="4" data-title="실제 시연 — 결합 · 투여 · 위험별 알림">
+<section data-time="26" class="slide" id="s-demo" data-sec="4" data-title="실제 시연 — 결합 · 투여 · 위험별 알림">
   <div class="frame">
     <p class="crumb"><b>제품 시연</b>결합 → 수액 투여 → 위험 상황별 앱 · 대시보드 알림</p>
     <h2 class="ttl">실제 시연 — <em>공기색전 · 역류 · 막힘 · 급속 주입</em>, 먼저 알립니다</h2>
     <div class="s9"><video src="media/demo-risk.mp4" poster="media/demo-risk-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="INFU RETRO 시연 영상 — 결합 후 유속 빠름(급속 주입), 유속 느림(줄 꺾임·막힘, 혈액 역류), 유속 정지(공기색전) 상황에서 앱과 대시보드 알림"></video></div>
-    <p class="src">※ 실제 환자 대신 수액 조절기로 유속 이상을 재현 · 위험 항목은 각 알림이 미리 막아 주는 임상 상황 · 영상 32초(반복 재생)</p>
+    <p class="src">※ 실제 환자 대신 수액 조절기로 유속 이상을 재현 · 위험 항목은 각 알림이 미리 막아 주는 임상 상황 · 영상 23초(반복 재생)</p>
     <p class="pg">8</p>
   </div>
   <div class="note" hidden><p>실제 시연입니다. 쓰던 폴대에 끼우고 수액을 걸면 무게를 1초마다 잽니다.</p><p>조절기가 풀려 빨라지면 급속 주입 위험을 ‘유속 과다’로, 줄이 꺾이거나 막혀 느려지면 혈액 역류로 이어지기 전에 ‘유속 느림’으로, 수액이 떨어져 멈추면 공기가 들어가기 전에 ‘유속 정지’로, 스테이션과 휴대폰에 바로 알립니다.</p></div>
@@ -1371,7 +1371,7 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>최신 회로입니다. 24비트 로드셀 전용 ADC인 ADS1232 두 개로 로드셀 네 채널을 읽어, 수액백 네 개를 한 보드에서 동시에 잽니다.</p><p>뒷면의 ESP32-S3가 와이파이와 블루투스로 통신하면서 알고리즘을 기기 안에서 바로 돌리고, USB-C 충전 배터리와 부저를 넣어 콘센트 없는 병상에서도 현장 경보를 울립니다.</p></div>
 </section>
-<section data-time="34" class="slide ax" id="s-a4" data-sec="5" data-title="부록 A4 · 알고리즘 — 칼만 필터 + 4×4 패턴 이미지 + 경량 2D CNN">
+<section data-time="36" class="slide ax" id="s-a4" data-sec="5" data-title="부록 A4 · 알고리즘 — 칼만 필터 + 4×4 패턴 이미지 + 경량 2D CNN">
   <div class="frame">
     <p class="crumb"><b>기술 소개</b>핵심 알고리즘 · 4×4 상태 패턴 + 경량 CNN</p>
     <h2 class="ttl">무게 신호를 <em>4×4 이미지</em>로 바꿔 경량 2D CNN이 판별합니다</h2>
@@ -1397,7 +1397,7 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>핵심 알고리즘입니다. 로드셀 무게를 1초마다 읽어 칼만 필터로 흔들림을 걸러내고, 무게 변화를 정상, 느림, 빠름 세 상태로 바꿉니다.</p><p>최근 16초를 4×4 그림으로 만들면, 파라미터 약 660개짜리 경량 CNN이 그림 모양만 보고 정상, 급속, 폐색을 구분합니다. 메모리 약 10킬로바이트라 ESP32 칩 안에서 바로 판정합니다.</p></div>
 </section>
-<section data-time="30" class="slide ax" id="s-a5" data-sec="5" data-title="부록 A5 · 수액 이상 탐지 — 유형 구분과 스테이션 알림">
+<section data-time="32" class="slide ax" id="s-a5" data-sec="5" data-title="부록 A5 · 수액 이상 탐지 — 유형 구분과 스테이션 알림">
   <div class="frame">
     <p class="crumb"><b>기술 소개</b>수액 이상 탐지 · 이상 유형 구분 · 스테이션 알림</p>
     <h2 class="ttl">느림 · 빠름을 넘어 <em>이상 유형</em>을 구분하고, <em>스테이션</em>에 알립니다</h2>
@@ -1470,7 +1470,7 @@ b { font-weight: 800; }
   </div>
   <div class="note" hidden><p>성과입니다. 전국 73개 대학 149팀이 겨룬 창의적종합설계경진대회에서 산업통상부장관상 최우수상을 받았고, 모두의창업 1기 2라운드 진출과 학생 창업유망팀 U300 최종 선발로 창업 역량도 인정받았습니다.</p><p>모두의창업 전북 홍보 영상과 지역 방송에도 AI 수액 모니터링 대표 사례로 소개됐습니다.</p></div>
 </section>
-<section data-time="30" class="slide" id="s-market" data-sec="7" data-title="38만 병상, 모든 링거폴대가 우리의 시장입니다">
+<section data-time="32" class="slide" id="s-market" data-sec="7" data-title="38만 병상, 모든 링거폴대가 우리의 시장입니다">
   <div class="frame">
     <p class="crumb"><b>시장 규모</b>글로벌 및 국내 시장 규모</p>
     <h2 class="ttl"><em>38만 병상</em>, 모든 링거폴대가 우리의 시장입니다</h2>
