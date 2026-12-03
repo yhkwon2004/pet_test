@@ -218,6 +218,7 @@ TIMES = {'s-cover': 15, 's-nurse': 30, 's-safety': 30, 's-gap': 45, 's-need': 12
          's-product': 22, 's-demo': 28, 's-pcb': 32, 's-ai': 34, 's-patent': 40, 's-test': 32, 's-academic': 22,
          's-market': 34, 's-deal': 36, 's-road': 36, 's-impact': 38, 's-team': 28, 's-end': 12}
 exec(open(os.path.join(HERE, 'startup.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'startup2.py'), encoding='utf-8').read())
 out, n = [], 0
 for sid, sec in ORDER:
     s = re.sub(r'data-sec="\d+"', f'data-sec="{sec}"', secs[sid], count=1)
