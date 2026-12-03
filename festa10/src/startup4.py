@@ -8,14 +8,13 @@ secs['s-cover'] = '''<section class="slide pcv" id="s-cover" data-sec="0" data-t
   <div class="frame">
     <img class="cvbg" src="media/cover-fade.webp" alt="링거폴대 상단에 결합한 INFU RETRO 모듈과 수액백">
     <div class="cvl">
-      <p class="cap">TEAM WON SHOT · 원광대학교</p>
+      <p class="cap">TEAM WON SHOT</p>
       <p class="k">링거폴대 교체 없이 활용가능한 스마트 수액 모니터링 솔루션</p>
       <h1 class="mark">''' + MARK + '''</h1>
       <p class="s">쓰던 폴대에 <b>끼우기만 하면</b>, 수액 이상을 먼저 알립니다</p>
-      <dl class="tm"><dt>팀장</dt><dd>권용현</dd><dt>팀원</dt><dd>정익상 · 한우진 · 최이지 · 한예린 · 김은강 · 한별</dd></dl>
     </div>
   </div>
-  <div class="note" hidden><p>안녕하십니까, 팀 WON SHOT의 팀장 권용현입니다.</p><p>저희는 쓰던 링거폴대에 끼우기만 하면 수액 이상을 먼저 알려 주는 모듈, INFU RETRO를 만듭니다.</p></div>
+  <div class="note" hidden><p>안녕하십니까, 팀 WON SHOT 대표 권용현입니다.</p><p>저희는 쓰던 링거폴대에 끼우기만 하면 수액 이상을 먼저 알려 주는 모듈, INFU RETRO를 만듭니다.</p></div>
 </section>'''
 
 # ── solution: promo "reveal" scene, simplified ──
@@ -136,3 +135,7 @@ STARTUP_CSS += '''
 .pend .th { margin-top: 70px; padding: 14px 34px; border-radius: 99px; background: var(--pv-navy); color: #FFFFFF; font-size: 26px; font-weight: 750; letter-spacing: .02em; }
 .pend .frame::after { top: auto; bottom: 64px; right: 50%; transform: translateX(calc(50% + .21em)); }
 '''
+
+# 팀장 → 대표 (whole deck)
+for sid in secs:
+    secs[sid] = secs[sid].replace('팀장 · 대표', '대표').replace('팀장', '대표')
