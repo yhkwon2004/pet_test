@@ -552,14 +552,14 @@ STARTUP_CSS += r'''
 '''
 
 # ── round 9 · slide 18: real product photos in the comparison header
-_hd2 = [('인퓨전 펌프', '판매 중 · 중환자실 중심', 'cmp-pump.webp', '인퓨전 펌프 예시 — Baxter Colleague CX'),
+_hd2 = [('인퓨전 펌프', '판매 중 · 중환자실 중심', 'cmp-pump.webp', '인퓨전 펌프 예시 — B. Braun Space'),
         ('스마트 링거폴대', '삼성전자 C랩 토킹폴 · 2017', 'cmp-talkingpole.webp', '삼성전자 C랩 토킹폴 — 폴대에 부착된 화면 단말'),
         ('아이링거', '신성티케이 · KIMES 2021', 'cmp-iringer.webp', '신성티케이 아이링거 — 점적통에 끼우는 수액 모니터'),
         ('DripAssist', 'Shift Labs · 美 FDA 2015', 'cmp-dripassist.webp', 'Shift Labs DripAssist — 점적통 클립형 유속 모니터')]
 _head = '<div class="c0"></div>' + ''.join(f'<div class="hd"><figure class="ph"><img src="media/{im}" alt="{alt}"></figure><b>{n}</b><span>{d}</span></div>' for n, d, im, alt in _hd2) \
-      + '<div class="hd me"><figure class="ph"><img src="media/mod-mounted.webp" alt="INFU RETRO — 링거폴대 상단에 끼운 모듈"></figure><img class="mk" src="media/mark-infuretro.png" alt="INFU RETRO"><span>INFUTECH · 2026 MVP</span></div>'
+      + '<div class="hd me"><figure class="ph"><img src="media/cmp-infuretro.webp" alt="INFU RETRO — 링거폴대 상단에 끼운 모듈"></figure><img class="mk" src="media/mark-infuretro.png" alt="INFU RETRO"><span>INFUTECH · 2026 MVP</span></div>'
 secs['s-comp'] = re.sub(r'<div class="cp17">.*?</div>\s*(?=<p class="lgd">)', lambda m: f'<div class="cp17">{_head}{_body}</div>\n    ', secs['s-comp'], count=1, flags=re.S)
-secs['s-comp'] = re.sub(r'<p class="src">.*?</p>', '<p class="src">출처: 펌프 판매가 – 국산 범용 인퓨전 펌프 약 99만~121만 원(2026.11 검색) · 토킹폴 – 삼성전자 뉴스룸(2017) · 아이링거 – 메디게이트뉴스(2021.11) · DripAssist – Shift Labs(FDA 2015.10), 가격은 문헌 보고치 · 사진: 각 출처 보도 · 제품 사진, 펌프 예시 Baxter Colleague CX © BrokenSphere / Wikimedia Commons(CC BY-SA 3.0)</p>', secs['s-comp'], count=1, flags=re.S)
+secs['s-comp'] = re.sub(r'<p class="src">.*?</p>', '<p class="src">출처: 펌프 판매가 – 국산 범용 인퓨전 펌프 약 99만~121만 원(2026.11 검색) · 토킹폴 – 삼성전자 뉴스룸(2017) · 아이링거 – 메디게이트뉴스(2021.11) · DripAssist – Shift Labs(FDA 2015.10), 가격은 문헌 보고치 · 사진: 각 출처 보도 · 제품 사진, 펌프 예시 B. Braun Space © TorbenM / Wikimedia Commons(CC BY-SA 3.0)</p>', secs['s-comp'], count=1, flags=re.S)
 STARTUP_CSS += r'''
 #s-comp .cp17 { grid-template-rows: 282px repeat(6, 1fr); }
 #s-comp .cp17 .hd { justify-content: flex-start; padding: 0 6px 14px; gap: 4px; }
@@ -572,3 +572,10 @@ STARTUP_CSS += r'''
 #s-comp .cp17 > div:not(.hd) { font-size: 20px; }
 #s-comp .src { line-height: 1.45; }
 '''
+
+STARTUP_CSS += r"""
+#s-comp .cp17 { grid-template-rows: 300px repeat(6, 1fr); }
+#s-comp .cp17 .hd .ph, #s-comp .cp17 .hd.me .ph { height: 184px !important; flex: 0 0 184px; aspect-ratio: auto; background: #FFFFFF; }
+#s-comp .cp17 .hd .ph img, #s-comp .cp17 .hd.me .ph img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: 50% 50% !important; padding: 0; filter: none !important; }
+#s-comp .cp17 .hd.me { padding-top: 10px; }
+"""
