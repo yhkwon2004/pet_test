@@ -323,7 +323,7 @@ CSS = '''
 '''
 head = head.replace('</style>', CSS + STARTUP_CSS + '</style>', 1)
 head = head.replace('<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 2026 공학페스티벌</title>', '<title>TEAM WON SHOT — 지능형 수액 모니터링 링거 폴대 · 10분 발표</title>')
-tail = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '특허 · 실증', '시장 · 비즈니스 모델', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];", tail, count=1, flags=re.S)
+tail = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '검증 · 성과', '시장 · 비즈니스 모델', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];", tail, count=1, flags=re.S)
 tail = re.sub(r"const APPX = \d+;", "const APPX = 13;", tail, count=1)
 open(DST, 'w', encoding='utf-8').write(head + '\n'.join(out) + tail)
 print('slides', len(out), 'main', n, 'time', sum(TIMES.values()))
