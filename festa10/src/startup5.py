@@ -658,7 +658,7 @@ secs['s-plan'] = '''<section class="slide" id="s-plan" data-sec="9" data-steps="
     <p class="src">※ 단계 구분: 창업진흥원 「성장단계별 창업기업 지원체계」 · 금액은 INFUTECH 사업계획(안) 조달 목표 · 보급 대수는 대당 25만 원 기준 목표치(2027~2029 누적 1.25만 대 · 약 31억 원) · TAM · SAM · SOM은 시장 규모 장표와 동일 기준</p>
     <p class="pg">25</p>
   </div>
-  <div class="note" hidden><p>추진 일정과 자금, 목표 시장을 창업진흥원의 성장 단계에 맞췄습니다. 2027년 상반기 창업준비 단계는 예비창업패키지 3억 원으로 KC와 인허가를 마치고, 원광대병원과 전남대를 실증 거점으로 삼습니다.</p><p>2028년까지 창업초기에는 초기창업패키지와 TIPS, 시드 투자 12억 원으로 전북에서 호남으로, SOM 25억에서 38억 원을 공략합니다.</p><p>2029년부터 창업성장 단계는 창업도약패키지와 시리즈 A 42억 원으로 국내 SAM 950억 원, 글로벌 TAM 25조 원으로 넓힙니다. 총 57억 원 중 17억 원은 매출로 충당합니다.</p></div>
+  <div class="note" hidden><p>추진 일정과 자금, 목표 시장을 창업진흥원의 성장 단계에 맞췄습니다. 2027년 상반기 창업준비 단계는 예비창업패키지 3억 원으로 KC와 인허가를 마치고, 원광대병원과 전남대를 실증 거점으로 삼습니다.</p><p>2028년까지 창업초기에는 초기창업패키지와 TIPS, 시드 투자 12억 원으로 전북에서 호남으로, SOM 25억에서 38억 원을 공략합니다.</p><p>2029년부터 창업성장 단계는 창업도약패키지와 시리즈 A 42억 원으로 국내 SAM 950억 원, 글로벌 TAM 25조 원으로 넓힙니다. 총 57억 원 중 17억 원은 매출로 충당합니다.</p><p>사업화 지원은 창업중심대학과 모두의 창업에서 시작해 TIPS와 초격차 DIPS, 해외 진출 단계의 글로벌 액셀러레이팅까지 이어 갑니다.</p></div>
 </section>'''
 
 # 진입 계획 · 발표용 단계 표시 (1 → 4)
@@ -799,4 +799,86 @@ STARTUP_CSS += r"""
 .pl12 .mkt b { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
 .pl12 .c0 .mkt b { font-size: 22px; }
 .pl12 .mkt small { width: 100%; font-size: 17px; font-weight: 700; opacity: .85; }
+"""
+
+# 전북 장표: 기사 스크랩 중심 · 시군별 수치 그래프는 부록 A4로
+_jba = secs['s-jb']
+_jba = _jba.replace('<section class="slide" id="s-jb" data-sec="1" data-title="전북은 더 심각합니다 — 14개 시군 중 12곳이 전국 평균 미달">',
+                    '<section class="slide ax" id="s-jba" data-sec="13" data-title="전북 시군별 인구 1,000명당 활동 간호사 · 병원급 간호사 수">', 1)
+_jba = _jba.replace('<p class="crumb"><span class="kk">Chapter 01</span><b>문제 배경</b>전북권 간호 인력 부족</p>', '<p class="crumb"><span class="kk">Appendix A4</span><b>부록</b>전북권 간호 인력 · 시군별 수치</p>')
+_jba = _jba.replace('<p class="pill-o jb2-q">사람을 더 뽑기 어려운 지역일수록, <em>순회 사이의 공백</em>은 더 커집니다 →</p>', '')
+_jba = _jba.replace('<p class="pg">3</p>', '<p class="pg">A4</p>')
+_jba = re.sub(r'<div class="note" hidden>.*?</div>', '<div class="note" hidden><p>질의응답용 자료입니다. 전북 시군별 인구 천 명당 활동 간호사 수와, 병원급 이상 의료기관의 평균 간호사 수를 전국 · 서울과 비교한 수치입니다.</p></div>', _jba, flags=re.S)
+_jba = _jba.replace('<div class="jb2">', '<div class="jb2 jba">')
+_jba = _jba.replace('<h2 class="ttl">전북은 더 심각합니다 — <em>14개 시군 중 12곳</em>이 전국 평균 미달</h2>', '<h2 class="ttl">시군별로 보면, <em>대형병원이 있는 3곳</em>만 전국 평균을 넘습니다</h2>')
+assert '대형병원이 있는 3곳</em>만' in _jba
+assert 'id="s-jba"' in _jba and 'A4' in _jba
+secs['s-jba'] = _jba
+
+secs['s-jb'] = '''<section class="slide" id="s-jb" data-sec="1" data-title="전북은 더 심각합니다 — 14개 시군 중 12곳이 전국 평균 미달">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 01</span><b>문제 배경</b>전북권 간호 인력 부족</p>
+    <h2 class="ttl">전북은 더 심각합니다 — <em>14개 시군 중 12곳</em>이 전국 평균 미달</h2>
+    <div class="body">
+      <div class="jb3">
+        <div class="clips">
+          <figure class="clp c1"><span class="tp"></span><img src="media/news-jb-1.png" alt="전라일보 2026.5.6 — 전북지역 시군 14곳 중 12곳 간호사 인력난…전국 평균 못 미쳐"></figure>
+          <figure class="clp c2"><span class="tp"></span><img src="media/news-jb-2.png" alt="전북지역은 14개 시군 중 12곳에서 인구 1,000명당 활동 간호사 수가 전국 평균(5.84명)에 못 미칠 정도로 인력난"></figure>
+          <figure class="clp c3"><span class="tp"></span><img src="media/news-jb-3.png" alt="간호사신문 2026.8.21 — 우리 동네엔 왜 간호사가 없을까"></figure>
+        </div>
+        <div class="rt">
+          <div class="sx jn1"><p class="k">전국 평균에 못 미치는 시군</p><p class="big"><b>12</b><small>/ 14곳</small></p><p class="d">인구 1,000명당 활동 간호사 5.84명 미만</p></div>
+          <div class="sx jn2"><p class="k">100병상 미만 병원 평균 간호사</p><p class="big"><b>11.3</b><small>명</small></p><p class="d">3교대면 근무조당 <em>3~4명이 병원 전체</em>를 맡습니다</p></div>
+        </div>
+      </div>
+      <p class="pill-o jb3-q">사람을 더 뽑기 어려운 지역일수록, <em>순회 사이의 공백</em>은 더 커집니다 →</p>
+    </div>
+    <p class="src">출처: 전라일보(2026.5.6 · 5.13) – 건강보험심사평가원 보건의료빅데이터개방시스템 · 대한간호협회 분석 · 간호사신문(2026.8.21) · 기사 검색 화면 갈무리 · 시군별 수치는 부록 A4</p>
+    <p class="pg">3</p>
+  </div>
+  <div class="note" hidden><p>저희가 있는 전북은 더 심각합니다. 지역 언론도 이렇게 보도하고 있습니다. 14개 시군 중 12곳이 인구 천 명당 활동 간호사 수 전국 평균 5.84명에 못 미치고, 대형병원이 있는 일부 지역에만 인력이 쏠립니다.</p><p>100병상 미만 병원은 평균 간호사가 11.3명이라, 3교대로 나누면 근무조마다 3~4명이 병원 전체를 맡습니다. 사람을 더 뽑기 어려운 지역일수록 순회 사이의 공백은 더 커집니다.</p></div>
+</section>'''
+
+ORDER = [o for o in ORDER if o[0] != 's-road'] + [('s-jba', 13)]
+TIMES.pop('s-road', None)
+TIMES.update({'s-plan': 40, 's-jb': 26, 's-deal': 30})
+assert sum(TIMES.values()) == 600, sum(TIMES.values())
+
+STARTUP_CSS += r"""
+/* s-jb · news clippings */
+.jb3 { display: grid; grid-template-columns: 1fr 600px; gap: 40px; height: 630px; align-items: center; }
+.jb3 .clips { display: flex; flex-direction: column; gap: 24px; padding: 6px 0 0 6px; }
+.jb3 .clp { position: relative; margin: 0; padding: 16px 20px; background: #FFFFFF; border-radius: 6px; box-shadow: 0 2px 0 #E3E9F4, 0 18px 40px rgba(14, 30, 80, .14); }
+.jb3 .clp img { display: block; width: 100%; height: auto; }
+.jb3 .c1 { transform: rotate(-1.4deg); width: 840px; }
+.jb3 .c2 { transform: rotate(.8deg); width: 900px; margin-left: 110px; border-left: 6px solid #F59E0B; }
+.jb3 .c3 { transform: rotate(-.6deg); width: 840px; margin-left: 30px; }
+.jb3 .tp { position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; margin-left: -55px; background: rgba(127, 230, 245, .55); transform: rotate(-3deg); }
+.jb3 .rt { display: grid; grid-template-rows: 1.2fr 1fr; gap: 24px; height: 600px; }
+.jb3 .k1 { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.jb3 .k1 .k { font-size: 24px; font-weight: 700; color: #C9D3EE; }
+.jb3 .k1 .big { margin-top: 14px; font-size: 130px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.jb3 .k1 .big small { margin-left: 8px; font-size: 40px; font-weight: 700; letter-spacing: 0; }
+.jb3 .k1 .tag { margin-top: 16px; padding: 7px 24px; border-radius: 99px; background: var(--cy); color: var(--nv); font-size: 21px; font-weight: 800; }
+.jb3 .k2 { padding: 26px 34px; display: flex; flex-direction: column; justify-content: center; }
+.jb3 .k2 .k { font-size: 21px; font-weight: 700; color: var(--mute); }
+.jb3 .k2 .v { font-size: 76px; font-weight: 800; color: #C2410C; letter-spacing: -.03em; line-height: 1.1; }
+.jb3 .k2 .v small { font-size: .42em; margin-left: 4px; }
+.jb3 .k2 .d { font-size: 22px; font-weight: 600; color: var(--ink2); } .jb3 .k2 .d b { color: var(--nv2); }
+.jb3-q { margin-top: 26px; }
+#s-jba .jb2 { height: 700px; }
+"""
+
+STARTUP_CSS += r"""
+/* s-jb · open stats (no boxes) */
+.jb3 .rt { display: flex; flex-direction: column; justify-content: center; gap: 0; height: auto; padding-left: 44px; border-left: 3px solid #DCE4F3; }
+.jb3 .sx { padding: 30px 0; }
+.jb3 .sx + .sx { border-top: 1.5px solid #E3E9F4; }
+.jb3 .sx .k { font-size: 24px; font-weight: 700; color: var(--mute); }
+.jb3 .sx .big { margin-top: 6px; display: flex; align-items: baseline; gap: 10px; line-height: 1; }
+.jb3 .sx .big b { font-size: 150px; font-weight: 800; letter-spacing: -.05em; color: #1E3A8A; }
+.jb3 .jn2 .big b { font-size: 120px; color: #C2410C; }
+.jb3 .sx .big small { font-size: 44px; font-weight: 800; color: var(--ink2); letter-spacing: -.02em; }
+.jb3 .sx .d { margin-top: 14px; font-size: 23px; font-weight: 600; color: var(--ink2); }
+.jb3 .sx .d em { font-style: normal; font-weight: 800; color: #1D4ED8; }
 """
