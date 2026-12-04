@@ -65,7 +65,7 @@ function markOverlays(id) {
 const ISO = `*{visibility:hidden !important;transition:none !important;animation:none !important} html,body,.slide,.frame{background:transparent !important;box-shadow:none !important} [data-ovl],[data-ovl] *{visibility:visible !important}`;
 
 // unique shape ids + crop + "play automatically, muted, loop" timing for each video
-async function finish(file, media) {
+async function finish(file, media, fades = []) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
   const bySlide = new Map(); media.forEach(m => bySlide.set(m.slide, [...(bySlide.get(m.slide) || []), m]));
   for (const name of Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
@@ -73,6 +73,7 @@ async function finish(file, media) {
     let xml = await zip.file(name).async('string');
     let next = 2; const mediaIds = [];
     xml = xml.replace(/<p:cNvPr id="\d+" name="([^"]*)"/g, (m, nm) => { const id = next++; if (/^Media \d+$/.test(nm)) mediaIds.push(id); return `<p:cNvPr id="${id}" name="${nm}"`; });
+    if (fades.includes(n) && !xml.includes('<p:transition')) xml = xml.replace('</p:clrMapOvr>', '</p:clrMapOvr><p:transition spd="med"><p:fade/></p:transition>');
     const list = bySlide.get(n) || [];
     if (list.length) {
       let mi = 0;
@@ -114,10 +115,14 @@ async function finish(file, media) {
   const META = n => (new RegExp('<meta name="pptx-' + n + '" content="([^"]*)"').exec(html) || [])[1];
   const pres = new PptxGenJS(); pres.layout = 'LAYOUT_WIDE';
   pres.title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'deck'; pres.author = META('author') || 'WON SHOT'; pres.company = pres.author;
-  const media = []; let section = '';
+  const media = []; let section = ''; let pi = 0; const fades = [];
   for (const [k, s] of slides.entries()) {
     await page.evaluate(id => { location.hash = id; }, s.id);
     await page.waitForTimeout(2400);                                   // entrance animations settle
+    const NS = await page.evaluate(id => +document.getElementById(id).dataset.steps || 0, s.id);   // step build → one slide per step
+    for (let step = NS ? 1 : 0; step <= NS; step++) {
+    if (step) { await page.evaluate(([id, n]) => setStep(document.getElementById(id), n), [s.id, step]); await page.waitForTimeout(1000); }
+    pi++; if (step > 1) fades.push(pi);
     await page.evaluate(() => { document.querySelector('#chrome')?.classList.add('idle');
       document.querySelectorAll('video').forEach(v => { v.pause(); try { v.currentTime = 0; } catch {} }); });
     await page.waitForTimeout(300);
@@ -136,7 +141,7 @@ async function finish(file, media) {
         ? await sharp(path.join(DECK, v.poster)).png().toBuffer()
         : await sharp(jpg).extract({ left: Math.round(v.x * SCALE), top: Math.round(v.y * SCALE), width: Math.round(v.w * SCALE), height: Math.round(v.h * SCALE) }).png().toBuffer();
       slide.addMedia({ type: 'video', path: path.join(DECK, v.src), cover: 'image/png;base64,' + cover.toString('base64'), x: v.x * PX, y: v.y * PX, w: v.w * PX, h: v.h * PX });
-      media.push({ slide: k + 1, loop: v.loop, crop: v.crop });
+      media.push({ slide: pi, loop: v.loop, crop: v.crop });
     }
     if (vids.length && await page.evaluate(markOverlays, s.id)) {
       const st = await page.addStyleTag({ content: ISO }); await page.waitForTimeout(120);
@@ -147,12 +152,13 @@ async function finish(file, media) {
       console.log('   + 영상 위 캡션 레이어');
     }
     const label = s.sec === APPX ? `부록 A${k - mainCount + 1}` : `${k + 1} / ${mainCount}`;
-    slide.addNotes(`${label}${s.time ? ` · 대본 약 ${s.time}초` : ''}\n${s.note}`);
-    console.log(`${String(k + 1).padStart(2)} ${s.id.padEnd(13)}${vids.length ? ' · 영상 ' + vids.map(v => path.basename(v.src)).join(', ') : ''}`);
+    slide.addNotes(step > 1 ? `${label} · 단계 ${step}/${NS} (이어서 말하기 · 클릭하면 다음 단계)` : `${label}${s.time ? ` · 대본 약 ${s.time}초` : ''}${NS ? ` · 단계 ${NS}개(클릭마다 하나씩)` : ''}\n${s.note}`);
+    console.log(`${String(k + 1).padStart(2)} ${s.id.padEnd(13)}${step ? ' · 단계 ' + step + '/' + NS : ''}${vids.length ? ' · 영상 ' + vids.map(v => path.basename(v.src)).join(', ') : ''}`);
+    }
   }
   await browser.close(); srv.close();
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   await pres.writeFile({ fileName: OUT });
-  await finish(OUT, media);
-  console.log(`${OUT} · ${slides.length}장 · 영상 ${media.length}개 · ${(fs.statSync(OUT).size / 1048576).toFixed(1)} MB`);
+  await finish(OUT, media, fades);
+  console.log(`${OUT} · ${pi}장 · 영상 ${media.length}개 · ${(fs.statSync(OUT).size / 1048576).toFixed(1)} MB`);
 })().catch(e => { console.error(e); process.exit(1); });

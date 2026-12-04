@@ -242,13 +242,14 @@ async function fitImage(file, im) {
 }
 
 // post-process: unique shape ids, one <a:pPr> per paragraph, Korean language tags, video crop + autoplay
-async function finish(file, media) {
+async function finish(file, media, fades = []) {
   const zip = await JSZip.loadAsync(fs.readFileSync(file));
   const bySlide = new Map(); media.forEach(m => bySlide.set(m.slide, [...(bySlide.get(m.slide) || []), m]));
   const slideFiles = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n));
   for (const name of slideFiles) {
     const n = +/slide(\d+)\.xml$/.exec(name)[1];
     let xml = await zip.file(name).async('string');
+    if (fades.includes(n) && !xml.includes('<p:transition')) xml = xml.replace('</p:clrMapOvr>', '</p:clrMapOvr><p:transition spd="med"><p:fade/></p:transition>');
     // ① unique ids (pptxgenjs reuses ids for media)
     let next = 2; const mediaIds = [];
     xml = xml.replace(/<p:cNvPr id="\d+" name="([^"]*)"/g, (m, nm) => { const id = next++; if (/^Media \d+$/.test(nm)) mediaIds.push(id); return `<p:cNvPr id="${id}" name="${nm}"`; });
@@ -306,9 +307,14 @@ async function finish(file, media) {
   pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
   const media = []; let section = '', stats = { t: 0, i: 0, s: 0 };
 
+  let pi = 0; const fades = [];
   for (const [k, s] of slides.entries()) {
     await page.evaluate(id => { location.hash = id; }, s.id);
     await page.waitForTimeout(2200);
+    const NS = await page.evaluate(id => +document.getElementById(id).dataset.steps || 0, s.id);   // step build → one slide per step
+    for (let step = NS ? 1 : 0; step <= NS; step++) {
+    if (step) { await page.evaluate(([id, n]) => setStep(document.getElementById(id), n), [s.id, step]); await page.waitForTimeout(1000); }
+    pi++; if (step > 1) fades.push(pi);
     await page.evaluate(() => document.querySelector('#chrome')?.classList.add('idle'));
     const data = await page.evaluate(extract, s.id);
     const frameBox = await page.evaluate(id => { const r = document.querySelector('#' + CSS.escape(id) + ' .frame').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }, s.id);
@@ -355,7 +361,7 @@ async function finish(file, media) {
     for (const v of data.videos) {
       const poster = await sharp(path.join(DECK, v.poster)).png().toBuffer();
       slide.addMedia({ type: 'video', path: path.join(DECK, v.src), cover: 'image/png;base64,' + poster.toString('base64'), x: v.x * PX, y: v.y * PX, w: v.w * PX, h: v.h * PX });
-      media.push({ slide: k + 1, loop: v.loop, crop: v.crop });
+      media.push({ slide: pi, loop: v.loop, crop: v.crop });
     }
     for (const c of data.chips) {
       slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: c.x * PX, y: c.y * PX, w: c.w * PX, h: c.h * PX, rectRadius: Math.min(c.rad, c.h / 2) * PX,
@@ -380,12 +386,13 @@ async function finish(file, media) {
       stats.t++;
     }
     const label = s.sec === APPX ? `부록 A${k - mainCount + 1}` : `${k + 1} / ${mainCount}`;
-    slide.addNotes(`${label}${s.time ? ` · 대본 약 ${s.time}초` : ''}\n${s.note}`);
-    console.log(`${String(k + 1).padStart(2)} ${s.id.padEnd(13)} 글자 ${String(data.texts.length).padStart(3)} · 사진 ${data.imgs.length} · 그림 ${data.svgs.length}${data.videos.length ? ' · 영상 ' + data.videos.length : ''}`);
+    slide.addNotes(step > 1 ? `${label} · 단계 ${step}/${NS} (이어서 말하기 · 클릭하면 다음 단계)` : `${label}${s.time ? ` · 대본 약 ${s.time}초` : ''}${NS ? ` · 단계 ${NS}개(클릭마다 하나씩)` : ''}\n${s.note}`);
+    console.log(`${String(k + 1).padStart(2)} ${s.id.padEnd(13)}${step ? ' 단계 ' + step + '/' + NS : ''} 글자 ${String(data.texts.length).padStart(3)} · 사진 ${data.imgs.length} · 그림 ${data.svgs.length}${data.videos.length ? ' · 영상 ' + data.videos.length : ''}`);
+    }
   }
   await browser.close(); srv.close();
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   await pres.writeFile({ fileName: OUT });
-  await finish(OUT, media);
-  console.log(`${OUT} · ${slides.length}장 · 텍스트 상자 ${stats.t} · 사진 ${stats.i} · 그림 ${stats.s} · ${(fs.statSync(OUT).size / 1048576).toFixed(1)} MB`);
+  await finish(OUT, media, fades);
+  console.log(`${OUT} · ${pi}장 · 텍스트 상자 ${stats.t} · 사진 ${stats.i} · 그림 ${stats.s} · ${(fs.statSync(OUT).size / 1048576).toFixed(1)} MB`);
 })().catch(e => { console.error(e); process.exit(1); });

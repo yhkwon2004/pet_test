@@ -579,3 +579,224 @@ STARTUP_CSS += r"""
 #s-comp .cp17 .hd .ph img, #s-comp .cp17 .hd.me .ph img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: 50% 50% !important; padding: 0; filter: none !important; }
 #s-comp .cp17 .hd.me { padding-top: 10px; }
 """
+
+# ── round 10 · Jeonbuk nurse shortage · hospital rollout talks · 2027–2030 schedule & funding
+_JB = [('장수', 1.2), ('무주', 1.8), ('완주', 2.0), ('부안', 2.7), ('진안', 2.9), ('순창', 3.1), ('김제', 3.8), ('남원', 3.9), ('군산', 4.5), ('고창', 5.4),
+       ('전주 완산', 7.1), ('익산', 7.6), ('전주 덕진', 9.7)]
+_jbrows = ''.join(f'<div class="r{" up" if v > 5.84 else ""}"><span>{n}</span><div class="b"><i style="width:{v / 10 * 100:.1f}%"></i><b style="left:{v / 10 * 100:.1f}%">{v:.1f}</b></div></div>' for n, v in _JB)
+secs['s-jb'] = '''<section class="slide" id="s-jb" data-sec="1" data-title="전북은 더 심각합니다 — 14개 시군 중 12곳이 전국 평균 미달">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 01</span><b>문제 배경</b>전북권 간호 인력 부족</p>
+    <h2 class="ttl">전북은 더 심각합니다 — <em>14개 시군 중 12곳</em>이 전국 평균 미달</h2>
+    <div class="body">
+      <div class="jb2">
+        <div class="card ch">
+          <p class="h">인구 1,000명당 활동 간호사 수 <small>전북 시군 · 명</small></p>
+          <div class="plot"><div class="avg"><span>전국 평균 5.84명</span></div>''' + _jbrows + '''</div>
+          <p class="cf">도 평균 6.1명도 <b>대형병원이 있는 3곳</b>(덕진 · 익산 · 완산)이 끌어올린 수치입니다</p>
+        </div>
+        <div class="rt">
+          <div class="ncard k1"><p class="k">전국 평균에 못 미치는 시군</p><p class="big">12<small>/ 14곳</small></p><p class="tag">장수 1.2명 · 덕진의 1/8</p></div>
+          <div class="card k2"><p class="k">100병상 미만 병원 평균 간호사</p><p class="v">11.3<small>명</small></p><p class="d">3교대면 근무조당 <b>3~4명이 병원 전체</b>를 맡습니다</p></div>
+          <div class="card k3"><p class="k">병원급 이상 평균 간호사 수</p>
+            <div class="hb"><span>전북</span><div><i style="width:53.8%"></i></div><b>103명</b></div>
+            <div class="hb n"><span>전국</span><div><i style="width:65.3%"></i></div><b>125명</b></div>
+            <div class="hb n"><span>서울</span><div><i style="width:100%"></i></div><b>192명</b></div></div>
+        </div>
+      </div>
+      <p class="pill-o jb2-q">사람을 더 뽑기 어려운 지역일수록, <em>순회 사이의 공백</em>은 더 커집니다 →</p>
+    </div>
+    <p class="src">출처: 전라일보(2026.5.6) – 건강보험심사평가원 보건의료빅데이터개방시스템, 인구 1,000명당 활동 간호사(기사에 제시된 13개 지역, 전주는 덕진 · 완산구 구분) · 전라일보(2026.5.13) – 대한간호협회, 심평원 병원급 이상 의료기관 간호사 현황 분석</p>
+    <p class="pg">3</p>
+  </div>
+  <div class="note" hidden><p>저희가 있는 전북은 더 심각합니다. 14개 시군 중 12곳이 인구 천 명당 활동 간호사 수 전국 평균 5.84명에 못 미칩니다. 장수는 1.2명으로, 전북대병원이 있는 덕진구의 8분의 1입니다.</p><p>100병상 미만 병원은 평균 간호사가 11.3명이라, 3교대로 나누면 근무조마다 3~4명이 병원 전체를 맡습니다. 사람을 더 뽑기 어려운 지역일수록 순회 사이의 공백은 더 커집니다.</p></div>
+</section>'''
+secs['s-nurse'] = secs['s-nurse'].replace('한 사람이 수십 명을 돌보는 병동, 그 틈에서는 어떤 일이 벌어지고 있을까요? →', '그리고 저희가 있는 <em>전북</em>은, 이보다 더 심각합니다 →')
+secs['s-nurse'] = re.sub(r'(<div class="note" hidden>.*?)(</p></div>)', lambda m: m.group(1) + ' 그리고 저희가 있는 전북은 이보다 더 심각합니다.' + m.group(2), secs['s-nurse'], count=1, flags=re.S)
+
+# MOU slide · LOI card → 전북권 · 호남권 실증 (원광대병원 보급 협의 + 전남대 LOI)
+s = secs['s-deal']
+s = s.replace('<div class="lab"><p class="k">LOI · 실증 협력</p><b>전남대학교</b><p class="amt sm">실증 거점</p><p class="d">LOI 체결 · 시제품 실증 협력</p></div>',
+              '<div class="lab"><p class="k">실증 · 보급 협의</p><b>전북권 · 호남권</b><p class="amt sm">실증 거점</p><p class="d">원광대병원 보급 협의 · 전남대 LOI</p></div>')
+s = s.replace('<p class="pill-n dl9-q">유통사 2곳과 <em>약정 · 협약 1억 100만 원</em> — 생산 · 인허가 후 본계약으로</p>', '<p class="pill-n dl9-q">유통사 2곳 <em>약정 · 협약 1억 100만 원</em> + 원광대병원 · 전남대와 <em>전북권 · 호남권 실증</em></p>')
+s = s.replace('유통 협약 · 공급 약정 · 실증 협력</p>', '유통 협약 · 공급 약정 · 전북권 · 호남권 실증</p>')
+s = s.replace('data-title="유통사 MOU · 공급 약정 · 실증 LOI"', 'data-title="유통사 MOU · 공급 약정 · 전북권 · 호남권 실증"')
+s = s.replace('<p>전남대학교와는 LOI를 체결해 실증 거점을 확보했고, 생산과 인허가를 마치면 본계약으로 이어 갑니다.</p>',
+              '<p>실증은 전북권과 호남권 두 축입니다. 원광대학교병원을 비롯한 전북권 병원과 보급을 협의하고 있고, 전남대학교와는 LOI로 호남권 실증 거점을 확보했습니다.</p>')
+assert "전북권 · 호남권</b>" in s and '두 축입니다' in s and '전남대와 <em>' in s
+secs['s-deal'] = s
+secs['s-road'] = secs['s-road'].replace('<li>전북 2차 병원 첫 진입</li>', '<li>원광대병원 등 전북권 병원 보급(협의 중)</li>')
+
+# 2027 1Q – 2030 · 창진원 성장단계별 지원체계 계단식 도식 + 단계별 자금 조달
+# (stage, period, package, milestone, need, [(kind, amount)])  kind: g 정부지원 · v 투자 · s 매출 · o 자부담
+_ST = [('창업준비', '2027 1Q – 2Q', '예비창업패키지', 'KC · 인허가 · 금형', 3, [('g', 2.5), ('o', .5)], ('실증 거점', '원광대병원 · 전남대', '')),
+       ('창업초기', '2027 3Q – 2028', '초기창업패키지', '전북권 실증 → 4,000대', 12, [('g', 6), ('v', 3), ('s', 3)], ('SOM', '25~38억 원', '전북 → 호남 · 초기 3년')),
+       ('창업성장', '2029 – 2030', '창업도약패키지', '호남 8,000대 → 전국 · 해외', 42, [('g', 3), ('v', 25), ('s', 14)], ('SAM → TAM', '950억 → 25조 원', '국내 38만 병상 → 글로벌'))]
+_KN = {'g': '정부지원', 'v': '투자', 's': '매출', 'o': '자부담'}
+def _stc(i, st):
+    stg, per, pk, ms, need, mix, (mt, mv, md) = st
+    bar = ''.join(f'<i class="{k}" style="flex:{a}"></i>' for k, a in mix)
+    lg = ''.join(f'<span><i class="{k}"></i>{_KN[k]} {a:g}</span>' for k, a in mix)
+    return (f'<div class="sc c{i}" data-b="{i + 1}"><div class="fd"><p class="amt">{need}<small>억 원</small></p><div class="sb">{bar}</div><p class="mx">{lg}</p></div>'
+            f'<div class="blk"><p class="stg">{stg}<small>{per}</small></p><b class="pk">{pk}</b><p class="ms">{ms}</p><div class="mkt"><span class="t">{mt}</span><b>{mv}</b>' + (f'<small>{md}</small>' if md else '') + '</div></div></div>')
+_ARW = ('<svg class="arw" viewBox="0 0 1728 500" preserveAspectRatio="none" aria-hidden="true">'
+        '<defs><linearGradient id="pl12g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7FE6F5" stop-opacity=".10"/><stop offset="1" stop-color="#0EA5C6" stop-opacity=".42"/></linearGradient></defs>'
+        '<path d="M0 470 L1560 96 L1546 40 L1728 60 L1604 196 L1590 140 L30 500 Z" fill="url(#pl12g)"/></svg>')
+_pl = ('<div class="pl12"><div class="stairs">' + _ARW + ''.join(_stc(i, s) for i, s in enumerate(_ST)) + '</div>'
+       '<div class="bands"><p class="bl">사업화 지원</p>'
+       '<div class="bd" data-b="1" style="grid-column:2/3">창업중심대학 · 모두의 창업</div>'
+       '<div class="bd" data-b="2" style="grid-column:3/5">TIPS · 투자연계형 창업패키지 · 초격차 DIPS</div>'
+       '<p class="bl">글로벌</p>'
+       '<div class="bd gl" data-b="3" style="grid-column:4/5">글로벌 액셀러레이팅 · K-스타트업 센터</div></div></div>')
+secs['s-plan'] = '''<section class="slide" id="s-plan" data-sec="9" data-steps="3" data-title="단계별 추진 일정 · 목표 시장(TAM · SAM · SOM) · 소요 자금 조달 계획 — 2027 1Q ~ 2030">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 09</span><b>진입 계획</b>성장 단계 × TAM · SAM · SOM · 사업화 지원 · 자금 조달</p>
+    <h2 class="ttl">2027 1Q부터 2030까지, <em>성장 단계마다 시장을 넓힙니다</em></h2>
+    <div class="body">''' + _pl + '''
+      <p class="pill-n pl12-q" data-b="3">4년 총 소요 57억 원 = 정부지원 11.5억 + 투자 28억 + 매출 17억 + 자부담 0.5억</p>
+    </div>
+    <p class="src">※ 단계 구분: 창업진흥원 「성장단계별 창업기업 지원체계」 · 금액은 INFUTECH 사업계획(안) 조달 목표 · 보급 대수는 대당 25만 원 기준 목표치(2027~2029 누적 1.25만 대 · 약 31억 원) · TAM · SAM · SOM은 시장 규모 장표와 동일 기준</p>
+    <p class="pg">25</p>
+  </div>
+  <div class="note" hidden><p>추진 일정과 자금, 목표 시장을 창업진흥원의 성장 단계에 맞췄습니다. 2027년 상반기 창업준비 단계는 예비창업패키지 3억 원으로 KC와 인허가를 마치고, 원광대병원과 전남대를 실증 거점으로 삼습니다.</p><p>2028년까지 창업초기에는 초기창업패키지와 TIPS, 시드 투자 12억 원으로 전북에서 호남으로, SOM 25억에서 38억 원을 공략합니다.</p><p>2029년부터 창업성장 단계는 창업도약패키지와 시리즈 A 42억 원으로 국내 SAM 950억 원, 글로벌 TAM 25조 원으로 넓힙니다. 총 57억 원 중 17억 원은 매출로 충당합니다.</p></div>
+</section>'''
+
+# 진입 계획 · 발표용 단계 표시 (1 → 4)
+_n = iter(range(1, 5))
+secs['s-road'] = re.sub(r'<div class="st( on)?">', lambda m: f'<div class="st{m.group(1) or ""}" data-b="{next(_n)}">', secs['s-road'])
+secs['s-road'] = secs['s-road'].replace('id="s-road" data-sec="9"', 'id="s-road" data-sec="9" data-steps="4"', 1)
+assert secs['s-road'].count('data-b=') == 4 and 'data-steps="4"' in secs['s-road']
+
+# step navigation JS (build.py injects it into the deck script)
+STEP_JS = r"""
+  function setStep(s, n) {
+    if (!+s.dataset.steps) return;
+    if (n) s.dataset.step = n; else delete s.dataset.step;
+    s.querySelectorAll('[data-b]').forEach(el => { const b = +el.dataset.b;
+      el.classList.toggle('b-cur', !!n && b === n); el.classList.toggle('b-past', !!n && b < n); el.classList.toggle('b-fut', !!n && b > n); });
+  }
+  function go(k, dir) {
+    k = Math.max(0, Math.min(slides.length - 1, k));
+    const s = slides[k], N = +s.dataset.steps || 0;
+    if (N && k !== cur) setStep(s, dir > 0 ? 1 : N);
+    show(k);
+  }
+  function next() { const s = slides[cur], N = +s.dataset.steps || 0, st = +s.dataset.step || 0; if (N && st && st < N) setStep(s, st + 1); else go(cur + 1, 1); }
+  function prev() { const s = slides[cur], st = +s.dataset.step || 0; if (st > 1) setStep(s, st - 1); else go(cur - 1, -1); }
+"""
+
+_o = []
+for sid, sec in ORDER:
+    _o.append((sid, sec))
+    if sid == 's-nurse': _o.append(('s-jb', 1))
+    if sid == 's-road': _o.append(('s-plan', 9))
+ORDER = _o
+TIMES.update({'s-jb': 22, 's-plan': 34, 's-gap': 28, 's-a4': 32, 's-comp': 30, 's-paper': 24, 's-proof2': 22, 's-team': 26, 's-a5': 24, 's-exp': 26,
+              's-bmcost': 20, 's-cost': 22, 's-road': 16, 's-market': 24, 's-limits': 22, 's-impact': 20, 's-price': 20, 's-demo': 20, 's-a2': 18,
+              's-pcb': 18, 's-interview': 18})
+assert sum(TIMES.values()) == 600, sum(TIMES.values())
+
+STARTUP_CSS += r'''
+/* s-jb */
+.jb2 { display: grid; grid-template-columns: 1fr 560px; gap: 30px; height: 640px; }
+.jb2 .ch { padding: 28px 40px 22px; display: flex; flex-direction: column; }
+.jb2 .ch .h { font-size: 26px; font-weight: 800; color: var(--ink); }
+.jb2 .ch .h small { margin-left: 8px; font-size: 18px; font-weight: 600; color: var(--mute); }
+.jb2 .plot { position: relative; flex: 1; margin: 14px 0 10px; display: flex; flex-direction: column; justify-content: space-between; }
+.jb2 .r { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 14px; height: 31px; }
+.jb2 .r > span { font-size: 19px; font-weight: 700; color: var(--ink2); text-align: right; }
+.jb2 .b { position: relative; height: 26px; }
+.jb2 .b i { display: block; height: 100%; border-radius: 0 8px 8px 0; background: linear-gradient(90deg, #F59E0B, #F97316); }
+.jb2 .r.up .b i { background: #9AAAD0; }
+.jb2 .b b { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 10px; font-size: 19px; font-weight: 800; color: #C2410C; }
+.jb2 .r.up .b b { color: var(--nv3); }
+.jb2 .avg { position: absolute; top: -6px; bottom: -6px; left: calc(126px + (100% - 126px) * .584); border-left: 3px dashed #1E3A8A; z-index: 2; }
+.jb2 .avg span { position: absolute; left: 12px; top: 4px; white-space: nowrap; padding: 4px 14px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 17px; font-weight: 800; }
+.jb2 .cf { padding-top: 14px; border-top: 1.5px solid var(--line); font-size: 20px; font-weight: 600; color: var(--ink2); }
+.jb2 .cf b { color: var(--nv2); }
+.jb2 .rt { display: grid; grid-template-rows: 1.15fr 1fr 1fr; gap: 20px; }
+.jb2 .k1 { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.jb2 .k1 .k { font-size: 22px; font-weight: 700; color: #C9D3EE; }
+.jb2 .k1 .big { font-size: 110px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.jb2 .k1 .big small { margin-left: 8px; font-size: 36px; font-weight: 700; letter-spacing: 0; }
+.jb2 .k1 .tag { margin-top: 10px; padding: 6px 22px; border-radius: 99px; background: var(--cy); color: var(--nv); font-size: 20px; font-weight: 800; }
+.jb2 .k2, .jb2 .k3 { padding: 20px 28px; display: flex; flex-direction: column; justify-content: center; }
+.jb2 .k2 .k, .jb2 .k3 .k { font-size: 19px; font-weight: 700; color: var(--mute); }
+.jb2 .k2 .v { font-size: 56px; font-weight: 800; color: #C2410C; letter-spacing: -.03em; line-height: 1.1; }
+.jb2 .k2 .v small { font-size: .45em; margin-left: 4px; }
+.jb2 .k2 .d { font-size: 19px; font-weight: 600; color: var(--ink2); } .jb2 .k2 .d b { color: var(--nv2); }
+.jb2 .hb { margin-top: 10px; display: grid; grid-template-columns: 52px 1fr 70px; align-items: center; gap: 10px; }
+.jb2 .hb span { font-size: 18px; font-weight: 800; color: var(--ink2); }
+.jb2 .hb div { height: 20px; border-radius: 6px; background: #EEF2FB; overflow: hidden; }
+.jb2 .hb i { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #F97316); }
+.jb2 .hb.n i { background: #9AAAD0; }
+.jb2 .hb b { font-size: 19px; font-weight: 800; color: var(--ink); text-align: right; }
+.jb2-q { margin-top: 26px; }
+/* s-plan · staircase */
+.pl12 { display: flex; flex-direction: column; gap: 22px; }
+.pl12 .stairs { position: relative; flex: none; display: grid; grid-template-columns: 164px repeat(3, 1fr); gap: 0 26px; height: 520px; align-items: end; }
+.pl12 .c0 { grid-column: 2; } .pl12 .c1 { grid-column: 3; } .pl12 .c2 { grid-column: 4; }
+.pl12 .arw { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+.pl12 .sc { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; transform-origin: 50% 100%; }
+.pl12 .fd { padding: 0 6px; }
+.pl12 .fd .amt { font-size: 64px; font-weight: 800; color: var(--nv); letter-spacing: -.04em; line-height: 1; }
+.pl12 .fd .amt small { margin-left: 6px; font-size: 24px; letter-spacing: 0; color: var(--ink2); }
+.pl12 .sb { margin-top: 12px; display: flex; gap: 3px; height: 14px; border-radius: 7px; overflow: hidden; }
+.pl12 .mx { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 18px; font-weight: 700; color: var(--ink2); }
+.pl12 .mx span { display: inline-flex; align-items: center; gap: 6px; }
+.pl12 .mx i { width: 12px; height: 12px; border-radius: 3px; }
+.pl12 i.g { background: #0EA5C6; } .pl12 i.v { background: #1E3A8A; } .pl12 i.s { background: #22C55E; } .pl12 i.o { background: #A3AEC4; }
+.pl12 .blk { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; padding: 26px 28px; border-radius: 22px 22px 0 0; box-shadow: 0 18px 40px rgba(14, 30, 80, .12); }
+.pl12 .c0 .blk { height: 250px; background: linear-gradient(160deg, #DCE8FB, #BFD3F7); color: #13307E; }
+.pl12 .c1 .blk { height: 310px; background: linear-gradient(160deg, #3B6FE0, #1D4ED8); color: #FFFFFF; }
+.pl12 .c2 .blk { height: 370px; background: linear-gradient(160deg, #1E3A8A, #13307E); color: #FFFFFF; }
+.pl12 .stg { display: flex; align-items: baseline; gap: 14px; font-size: 36px; font-weight: 800; letter-spacing: -.03em; }
+.pl12 .stg small { font-size: 20px; font-weight: 700; letter-spacing: 0; opacity: .8; }
+.pl12 .pk { align-self: flex-start; padding: 7px 20px; border-radius: 99px; background: #FFFFFF; color: #13307E; font-size: 24px; font-weight: 800; box-shadow: 0 6px 16px rgba(14, 30, 80, .12); }
+.pl12 .c0 .pk { background: #13307E; color: #FFFFFF; }
+.pl12 .ms { font-size: 21px; font-weight: 700; opacity: .9; }
+.pl12 .c1 .ms, .pl12 .c2 .ms { color: #7FE6F5; opacity: 1; }
+.pl12 .bands { flex: none; display: grid; grid-template-columns: 164px repeat(3, 1fr); gap: 12px 26px; }
+.pl12 .bl { display: flex; align-items: center; font-size: 19px; font-weight: 800; color: var(--mute); }
+.pl12 .bd { display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 12px; background: #EAF1FF; border: 1.5px solid #B9CCF2; color: #1E3A8A; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.pl12 .bd.gl { background: #E6FAFD; border-color: #7FDCEB; color: #0B7C95; }
+.pl12-q { margin-top: 22px; }
+/* step builds (진입 계획 · 단계별 추진) */
+[data-b] { transition: opacity .5s ease, transform .55s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease, filter .5s ease; }
+.b-fut { opacity: .13; filter: grayscale(1); }
+.pl12 .sc.b-cur { transform: scale(1.05); }
+.pl12 .sc.b-cur .blk { box-shadow: 0 0 0 5px #0EA5C6, 0 26px 56px rgba(14, 30, 80, .30); }
+.pl12 .bd.b-cur { box-shadow: 0 0 0 3px #0EA5C6; }
+#s-road[data-step] .rd10 .st.on i { background: #FFFFFF; color: var(--nv); box-shadow: none; }
+#s-road[data-step] .rd10 .st.on ul { background: #FFFFFF; border-color: var(--line); }
+#s-road[data-step] .rd10 .st.on li { color: var(--ink2); }
+#s-road[data-step] .rd10 .st.on li::before { background: var(--nv2); }
+#s-road .rd10 .st.b-cur { transform: scale(1.045); transform-origin: 50% 92%; z-index: 2; }
+#s-road .rd10 .st.b-cur i { background: var(--nv) !important; color: #FFFFFF !important; box-shadow: 0 0 0 8px rgba(28, 232, 242, .35) !important; }
+#s-road .rd10 .st.b-cur ul { background: var(--nv) !important; border-color: var(--nv) !important; box-shadow: 0 26px 56px rgba(14, 30, 80, .30); }
+#s-road .rd10 .st.b-cur li { color: #FFFFFF !important; }
+#s-road .rd10 .st.b-cur li::before { background: var(--cy) !important; }
+#s-road .rd10 .st.b-cur h3 { color: var(--nv2); }
+'''
+
+
+STARTUP_CSS += r"""
+.jb2 .k1 .big { margin-top: 14px; }
+"""
+
+STARTUP_CSS += r"""
+#s-plan .arw { transition: clip-path .7s cubic-bezier(.2, .8, .2, 1); }
+#s-plan[data-step="1"] .arw { clip-path: inset(0 64% 0 0); }
+#s-plan[data-step="2"] .arw { clip-path: inset(0 33% 0 0); }
+"""
+
+STARTUP_CSS += r"""
+.pl12 .blk { padding: 22px 26px; gap: 10px; }
+.pl12 .mkt { margin-top: auto; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 12px 16px; border-radius: 14px; background: rgba(255, 255, 255, .16); border: 1.5px solid rgba(255, 255, 255, .35); }
+.pl12 .c0 .mkt { background: rgba(255, 255, 255, .6); border-color: #9DB8EE; }
+.pl12 .mkt .t { padding: 2px 12px; border-radius: 99px; background: #0EA5C6; color: #FFFFFF; font-size: 17px; font-weight: 800; letter-spacing: .06em; align-self: center; }
+.pl12 .c0 .mkt .t { background: #13307E; letter-spacing: 0; }
+.pl12 .mkt b { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.pl12 .c0 .mkt b { font-size: 22px; }
+.pl12 .mkt small { width: 100%; font-size: 17px; font-weight: 700; opacity: .85; }
+"""
