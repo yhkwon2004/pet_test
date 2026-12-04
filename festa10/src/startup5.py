@@ -1127,3 +1127,30 @@ STARTUP_CSS += r"""
 .pm15 .mtr .tx b { font-size: 28px; line-height: 1.3; }
 .pm15 .mtr .tx span { font-size: 21px; }
 """
+
+# 17 · 방송 인터뷰 제거 → 로고 카드가 윗줄 전체, 멘토링 사진 더 크게
+_s = secs['s-proof2']
+_s = re.sub(r'\s*<figure class="card tv">.*?</figure>', '', _s, count=1, flags=re.S)
+_s = _s.replace(' · 지역 방송 인터뷰 화면', '', 1).replace('U300 멘토링 · 지역 방송 · 홍보 영상</p>', 'U300 멘토링 · 홍보 영상</p>', 1)
+_s = _s.replace('인증 멘토링과 방송 · 홍보 영상까지</h2>', '인증 멘토링과 홍보 영상까지</h2>', 1)
+_s = _s.replace('<p>지역 방송 인터뷰와 모두의창업 전북 홍보 영상에서도', '<p>모두의창업 전북 홍보 영상에서도', 1)
+_s = _s.replace('data-title="성과 ② — 모두의창업 2R · U300 선발 · 의료기기 인증 멘토링 · 방송 · 홍보 영상"', 'data-title="성과 ② — 모두의창업 2R · U300 선발 · 의료기기 인증 멘토링 · 홍보 영상"', 1)
+secs['s-proof2'] = _s
+STARTUP_CSS += r"""
+.pm15 { grid-template-rows: 230px 1fr; }
+.pm15 .pm17r { grid-template-columns: 1fr; }
+.pm15 .pm17r .lg { flex-direction: row; align-items: center; justify-content: space-between; padding: 24px 44px; }
+.pm15 .pm17r .lg .im img { height: 80px; max-width: 560px; }
+.pm15 .pm17r .lg .tg { flex-direction: column; gap: 12px; }
+.pm15 .pm17r .lg .tg span { font-size: 24px; padding: 12px 26px; }
+.pm15 .mtr figure { flex: 0 0 740px; }
+.pm15 .mtr .tx { padding: 0 26px; }
+.pm15 .mtr .tx b { font-size: 26px; }
+.pm15 .mtr .tx span { font-size: 20px; }
+"""
+STARTUP_CSS += r"""
+.pm15 .mtr figure { flex: 0 0 696px; }
+.pm15 .mtr .tx { padding: 0 24px 0 28px; }
+.pm15 .mtr .tx b { font-size: 24px; white-space: nowrap; }
+"""
+STARTUP_CSS += ".pm15 .mtr figure img { object-position: 0% 0%; }\n"
