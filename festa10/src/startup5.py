@@ -1245,3 +1245,24 @@ STARTUP_CSS += r"""
 #s-team .s18g .prt li span { font-size: 19px; }
 """
 STARTUP_CSS += "#s-team .s18g .prt li span { font-size: 17.5px; }\n#s-team .s18g .grp.prt { padding-left: 18px; padding-right: 18px; }\n"
+
+# ───────── round 22: 시연 영상 1배속(수액백 걸기 · 조절기 포함) · 알고리즘 영상 느리게 · 가격 장은 부록 A4 ─────────
+_s = secs['s-demo']
+_s = re.sub(r'<video class="fs"[^>]*></video>', '<video class="fs" src="media/demo-live.mp4" poster="media/demo-live-poster.jpg" muted loop autoplay playsinline preload="auto" aria-label="INFU RETRO 실제 시연 — 폴대에 끼우고, 수액백을 걸고, 조절기로 유속을 맞춘 뒤 유속 빠름(줄 빠짐 의심) · 유속 느림(혈액 역류 위험) · 유속 정지(공기 색전 위험) 알림"></video>', _s, count=1)
+_s = re.sub(r'<div class="note" hidden>.*?</div>', '<div class="note" hidden><p>실제 시연입니다. 쓰던 폴대에 모듈을 끼우고, 수액백을 걸고, 조절기로 유속을 맞추면 바로 측정을 시작합니다. 따로 설정할 것이 없습니다.</p><p>조절기가 풀리거나 줄이 빠져 빨라지면 ‘유속 빠름’, 줄이 꺾이거나 막혀 느려지면 혈액 역류로 이어지기 전에 ‘유속 느림’, 수액이 떨어져 멈추면 공기가 들어가기 전에 ‘유속 정지’를 휴대폰과 스테이션에 바로 알립니다.</p><p>※ 실제 환자 대신 수액 조절기로 유속 이상을 재현했습니다. 영상 27초, 빨리 감기 없이 반복 재생 — 수액백 걸기와 조절 장면은 천천히 보여 드립니다.</p></div>', _s, count=1, flags=re.S)
+assert 'demo-live.mp4' in _s and '조절기로 유속을 맞추면' in _s
+secs['s-demo'] = _s
+secs['s-a4'] = secs['s-a4'].replace('media/algo-4x4-v.mp4', 'media/algo-4x4-slow.mp4').replace('media/algo-4x4-v-poster.jpg', 'media/algo-4x4-slow-poster.jpg')
+assert 'algo-4x4-slow.mp4' in secs['s-a4']
+# 가격 장 → 부록 A4 (본편 20초는 시연 +10 · 알고리즘 +10)
+kick('s-price', 'Appendix A4', '부록', '가격 · 수익 구조')
+secs['s-price'] = re.sub(r'<p class="pg"([^>]*)>[^<]*</p>', lambda m: f'<p class="pg"{m.group(1)}>A4</p>', secs['s-price'], count=1)
+if 'class="slide ax"' not in secs['s-price']:
+    secs['s-price'] = secs['s-price'].replace('class="slide"', 'class="slide ax"', 1)
+ORDER = [o for o in ORDER if o[0] != 's-price'] + [('s-price', 13)]
+del TIMES['s-price']
+TIMES.update({'s-demo': TIMES['s-demo'] + 10, 's-a4': TIMES['s-a4'] + 10})
+_s = secs['s-a4']
+_n = re.search(r'(<div class="note" hidden>.*?)(</div>)', _s, re.S)
+_s = _s[:_n.start(2)] + '<p>영상은 천천히 재생됩니다. 1초마다 한 칸씩 상태가 쌓이는데, 정상일 때는 0이 고르게 채워지고, 이상이 생기면 −1이나 +1이 한쪽으로 뭉쳐 덩어리가 되는 것을 보실 수 있습니다.</p>' + _s[_n.start(2):]
+secs['s-a4'] = _s
