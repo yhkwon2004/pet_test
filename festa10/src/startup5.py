@@ -1230,3 +1230,18 @@ STARTUP_CSS += r"""
 ORDER = [o for o in ORDER if o[0] != 's-a3']
 secs['s-jba'] = secs['s-jba'].replace('Appendix A4', 'Appendix A3').replace('<p class="pg">A4</p>', '<p class="pg">A3</p>')
 secs['s-jb'] = secs['s-jb'].replace('부록 A4', '부록 A3')
+
+# ───────── round 21: 협력 기관 · 업체 — 계약서 이미지 · 역할 문구 · 금액 제외 ─────────
+_s = secs['s-team']
+_s = re.sub(r'<li class="co">(?:(?!</li>).)*</li>', '<li class="co"><div class="ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 협업"></div><p class="r">의료 실증</p><b>원광대 간호학과</b><span>대학병원 연결 · 전북권 초기 진입</span></li>', _s, count=1, flags=re.S)
+_s = re.sub(r'<li class="biz">(?:(?!</li>).)*?<i>CN</i>(?:(?!</li>).)*</li>', '<li class="biz"><div class="ph"><img src="media/doc-cn-1.webp" alt="㈜씨엔 물품공급 및 판매 약정서"></div><p class="r">공급 약정</p><b>㈜씨엔</b><span>동물병원 협업 실증 지원</span></li>', _s, count=1, flags=re.S)
+_s = re.sub(r'<li class="biz">(?:(?!</li>).)*?<i>SKMNM</i>(?:(?!</li>).)*</li>', '<li class="biz"><div class="ph"><img src="media/mou-1.webp" alt="㈜에스케이엠엔엠 업무협약서"></div><p class="r">업무협약 MOU</p><b>㈜에스케이엠엔엠</b><span>아산병원 · 판로 구축 지원</span></li>', _s, count=1, flags=re.S)
+_s = re.sub(r'<p>협력 기관으로는 .*?</p>', '<p>협력 기관으로는 원광대 간호학과가 대학병원 연결과 전북권 초기 진입을, 씨엔이 동물병원 협업 실증을, 에스케이엠엔엠이 아산병원 연결과 판로 구축을 지원합니다.</p>', _s, count=1, flags=re.S)
+assert 'doc-cn-1' in _s and 'mou-1' in _s and '만 원' not in _s
+secs['s-team'] = _s
+STARTUP_CSS += r"""
+#s-team .s18g .biz .ph { display: block; width: 136px; height: 172px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 0 0 5px #FFFFFF, 0 0 0 7px #F3C89A, 0 12px 28px rgba(14, 30, 80, .16); }
+#s-team .s18g .biz .ph img { object-fit: cover; object-position: 50% 0%; }
+#s-team .s18g .prt li span { font-size: 19px; }
+"""
+STARTUP_CSS += "#s-team .s18g .prt li span { font-size: 17.5px; }\n#s-team .s18g .grp.prt { padding-left: 18px; padding-right: 18px; }\n"
