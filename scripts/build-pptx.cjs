@@ -100,7 +100,7 @@ async function autoplay(file, media) {
   const srv = await serve(DECK);
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: BASE_W, height: BASE_H }, deviceScaleFactor: OUT_W / BASE_W * 1.5 })).newPage();
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'networkidle' });
+  await page.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'load' }); await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}); // a long looping video can keep its request open
   await page.waitForTimeout(800);
   const slides = await page.evaluate(() => [...document.querySelectorAll('.slide')].map(s => ({
     id: s.id, title: s.dataset.title, sec: +s.dataset.sec, time: s.dataset.time || '',

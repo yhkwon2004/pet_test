@@ -295,7 +295,7 @@ async function finish(file, media, fades = []) {
   const srv = await serve(DECK);
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: BW, height: BH }, deviceScaleFactor: SCALE })).newPage();
-  await page.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'networkidle' });
+  await page.goto(`http://127.0.0.1:${srv.address().port}/`, { waitUntil: 'load' }); await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {}); // a long looping video can keep its request open
   await page.waitForTimeout(800);
   const slides = await page.evaluate(() => [...document.querySelectorAll('.slide')].map(s => ({ id: s.id, title: s.dataset.title, sec: +s.dataset.sec, time: s.dataset.time || '',
     note: [...s.querySelectorAll('.note p')].map(p => p.textContent.trim()).join('\n') })));
