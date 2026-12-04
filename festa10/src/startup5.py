@@ -882,3 +882,36 @@ STARTUP_CSS += r"""
 .jb3 .sx .d { margin-top: 14px; font-size: 23px; font-weight: 600; color: var(--ink2); }
 .jb3 .sx .d em { font-style: normal; font-weight: 800; color: #1D4ED8; }
 """
+
+# ── 전체 다듬기 (상자 덜어내기 · 여백) ─────────────────────────────────────────────
+# s-limits: 동물용 펌프 사진 → 사람용 인퓨전 펌프(B. Braun Space, CC BY-SA)
+secs['s-limits'] = secs['s-limits'].replace('<img src="media/pump-full.webp" alt="병상 옆 인퓨전 펌프">', '<img src="media/pump-human.webp" alt="인퓨전 펌프 예시 — B. Braun Space">')
+secs['s-limits'] = secs['s-limits'].replace('· 실사용 한계 – 현장 간호사 인터뷰 기준</p>', '· 실사용 한계 – 현장 간호사 인터뷰 기준 · 사진: 펌프 예시 B. Braun Space © TorbenM / Wikimedia Commons(CC BY-SA 3.0)</p>')
+assert 'pump-human.webp' in secs['s-limits'] and 'TorbenM' in secs['s-limits']
+# s-bmcost: 상자 없이 도식만 크게 + 한 줄 요약
+secs['s-bmcost'] = secs['s-bmcost'].replace('</svg></div>\n    </div>', '</svg></div>\n      <p class="pill-n bc-q">제품은 유통으로, 매출은 구독으로, 데이터는 다시 AI로 — <em>한 흐름으로 돌아갑니다</em></p>\n    </div>', 1)
+assert 'bc-q' in secs['s-bmcost']
+
+STARTUP_CSS += r"""
+/* open layouts: fewer boxes, more air */
+#s-nurse .s2 > .card { background: none; border: 0; box-shadow: none; padding-left: 56px; border-left: 3px solid #DCE4F3; border-radius: 0; }
+#s-safety .hd-n, #s-limits .hd-n { height: auto; justify-content: flex-start; padding: 0 0 12px; border-radius: 0; background: none; color: var(--nv); border-bottom: 3px solid var(--nv); font-size: 28px; }
+#s-safety .s3 .card { background: none; border: 0; box-shadow: none; padding: 26px 10px 10px; }
+#s-safety .s3 .col + .col .card { padding-left: 30px; }
+#s-limits .s8 .it { background: none; padding: 18px 8px; border-radius: 0; }
+#s-limits .s8 .it + .it { border-top: 1.5px solid #E3E9F4; }
+#s-bmcost .bcd { background: none; border: 0; box-shadow: none; padding: 10px 0 0; }
+#s-bmcost .bc-q { margin-top: 18px; }
+"""
+
+# s-price: 1/4 강조 · 상자 덜어내기
+secs['s-price'] = secs['s-price'].replace('<em>감시 · 알림 · 일반 병상 전체</em></div>', '<em>감시 · 알림 · 일반 병상 전체</em></div>\n          <p class="q4"><b>1/4</b><span>가격으로<br>펌프 없는 병상까지</span></p>', 1)
+assert 'class="q4"' in secs['s-price']
+STARTUP_CSS += r"""
+#s-price .pr8 > .card { background: none; border: 0; box-shadow: none; }
+#s-price .pr8 > .card.c1 { position: relative; padding-left: 0; }
+#s-price .pr8 > .card.c3 { border-left: 3px solid #DCE4F3; border-radius: 0; padding-left: 52px; }
+#s-price .q4 { position: absolute; right: 30px; top: 300px; display: flex; align-items: center; gap: 18px; }
+#s-price .q4 b { font-size: 150px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: #1D4ED8; }
+#s-price .q4 span { font-size: 24px; font-weight: 700; color: var(--ink2); line-height: 1.4; }
+"""
