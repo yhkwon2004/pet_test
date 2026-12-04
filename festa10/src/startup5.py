@@ -1068,3 +1068,62 @@ STARTUP_CSS += r"""
 .ex13 .e3ct > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .ex13 .e3ct span { margin: 0; }
 """
+
+# ───────── round 18: 17 · U300 멘토링 — ㈜케이에이치메디케어 고결 대표 · 의료기기 AI 인증 · 가이드라인 준비 ─────────
+_s = secs['s-proof2']
+_s = _s.replace('data-title="성과 ② — 모두의창업 2R · U300 선발 · 방송 · 홍보 영상"', 'data-title="성과 ② — 모두의창업 2R · U300 선발 · 의료기기 인증 멘토링 · 방송 · 홍보 영상"', 1)
+_s = _s.replace('창업 프로그램 선발 · 지역 방송 · 홍보 영상</p>', '창업 프로그램 선발 · U300 멘토링 · 지역 방송 · 홍보 영상</p>', 1)
+_s = re.sub(r'<h2 class="ttl">.*?</h2>', '<h2 class="ttl">모두의창업 2R · <em>U300 선발</em>, 인증 멘토링과 방송 · 홍보 영상까지</h2>', _s, count=1, flags=re.S)
+_s = re.sub(r'(<div class="card lg">.*?</div></div>)', r'''<div class="pm17r">\1
+        <div class="card mtr"><figure><img src="media/u300-mentor.webp" alt="U300 멘토링 화상 회의 — 디지털의료기기 품목분류 기준 검토"><figcaption>U300 멘토링</figcaption></figure><div class="tx"><b>㈜케이에이치메디케어 고결 대표</b><span>의료기기 AI 장비 <em>인증 · 가이드라인</em>에 맞춰 확인 · 준비 중</span></div></div>
+      </div>''', _s, count=1, flags=re.S)
+_s = _s.replace('지역 방송 인터뷰 화면 · 모두의창업 전북 홍보 영상</p>', 'U300 멘토링 화상 회의 화면 · 지역 방송 인터뷰 화면 · 모두의창업 전북 홍보 영상</p>', 1)
+_s = re.sub(r'(<div class="note" hidden><p>모두의창업 1기 2라운드에 진출했고, 학생 창업유망팀 U300에 최종 선발됐습니다.)</p>',
+            r'\1 U300 멘토링으로 케이에이치메디케어 고결 대표님과 함께, 의료기기 AI 장비의 인증과 가이드라인에 맞춰 확인하며 인증을 준비하고 있습니다.</p>', _s, count=1)
+secs['s-proof2'] = _s
+TIMES.update({'s-proof2': TIMES['s-proof2'] + 6, 's-plan': TIMES['s-plan'] - 2, 's-comp': TIMES['s-comp'] - 2, 's-proof': TIMES['s-proof'] - 2})
+assert sum(TIMES.values()) == 600, sum(TIMES.values())
+STARTUP_CSS += r"""
+.pm15 { grid-template-rows: 320px 1fr; }
+.pm15 .pm17r { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 420px 1fr; gap: 20px; min-height: 0; }
+.pm15 .pm17r .lg { flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; padding: 24px 28px; }
+.pm15 .pm17r .lg .im img { height: 72px; max-width: 360px; }
+.pm15 .pm17r .lg .tg { flex-direction: row; gap: 10px; }
+.pm15 .pm17r .lg .tg span { font-size: 20px; padding: 10px 18px; }
+.pm15 .mtr { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.pm15 .mtr figure { margin: 0; position: relative; flex: 0 0 176px; overflow: hidden; }
+.pm15 .mtr figure img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; display: block; }
+.pm15 .mtr figcaption { top: 14px; left: 14px; bottom: auto; padding: 6px 16px; font-size: 17px; }
+.pm15 .mtr .tx { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 24px; }
+.pm15 .mtr .tx b { font-size: 25px; font-weight: 800; color: var(--nv); letter-spacing: -.02em; }
+.pm15 .mtr .tx span { font-size: 20px; font-weight: 600; color: var(--ink2); line-height: 1.45; }
+.pm15 .mtr .tx em { font-style: normal; color: #1D4ED8; font-weight: 800; }
+.pm15 .tv img { object-position: 50% 88%; }
+"""
+STARTUP_CSS += ".pm15 .mtr figcaption { top: auto; bottom: 12px; left: auto; right: 14px; }\n"
+TIMES.update({'s-proof2': TIMES['s-proof2'] - 2, 's-plan': TIMES['s-plan'] + 2})
+assert sum(TIMES.values()) == 600
+
+# 17 · 멘토링 사진 크게: 방송 인터뷰를 위로, 멘토링을 아래 큰 칸으로
+_s = secs['s-proof2']
+_tv = re.search(r'\s*<figure class="card tv">.*?</figure>', _s, re.S).group(0)
+_mt = re.search(r'\s*<div class="card mtr">.*?</div></div>', _s, re.S).group(0)
+_s = _s.replace(_tv, '', 1).replace(_mt, _tv, 1)
+_s = _s.replace('</div>\n      </div>', '</div>' + _mt + '\n      </div>', 1) if False else _s
+_s = re.sub(r'(<div class="pm17r">.*?' + re.escape(_tv.strip()) + r'\s*</div>)', lambda m: m.group(1) + _mt, _s, count=1, flags=re.S)
+_s = _s.replace('<div class="tx"><b>㈜케이에이치메디케어 고결 대표</b>', '<div class="tx"><p class="k">U300 멘토링</p><b>㈜케이에이치메디케어<br>고결 대표</b>', 1)
+secs['s-proof2'] = _s
+STARTUP_CSS += r"""
+.pm15 .pm17r { grid-template-columns: 420px 1fr; }
+.pm15 .pm17r .tv { grid-column: auto; grid-row: auto; }
+.pm15 .pm17r .tv img { object-position: 50% 50%; }
+.pm15 .pm17r .tv figcaption { top: 12px; left: 12px; padding: 6px 14px; font-size: 16px; }
+.pm15 .mtr { grid-column: 1; grid-row: 2; flex-direction: row; min-height: 0; }
+.pm15 .mtr figure { flex: 0 0 664px; height: 100%; }
+.pm15 .mtr figure img { object-position: 50% 0%; }
+.pm15 .mtr figcaption { display: none; }
+.pm15 .mtr .tx { padding: 0 30px; gap: 14px; }
+.pm15 .mtr .tx .k { align-self: flex-start; margin: 0; padding: 7px 16px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 18px; font-weight: 800; }
+.pm15 .mtr .tx b { font-size: 28px; line-height: 1.3; }
+.pm15 .mtr .tx span { font-size: 21px; }
+"""
