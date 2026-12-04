@@ -1154,3 +1154,79 @@ STARTUP_CSS += r"""
 .pm15 .mtr .tx b { font-size: 24px; white-space: nowrap; }
 """
 STARTUP_CSS += ".pm15 .mtr figure img { object-position: 0% 0%; }\n"
+
+# ───────── round 19: 17 멘토링 = 사진 전체 + 반투명 설명(좌하단) · 팀 페이지 인원 정리 ─────────
+STARTUP_CSS += r"""
+.pm15 .mtr { position: relative; display: block; background: #6E6E6E; }
+.pm15 .mtr figure { position: absolute; inset: 0; height: auto; }
+.pm15 .mtr figure img { object-fit: cover; object-position: 0% 0%; }
+.pm15 .mtr .tx { position: absolute; left: 18px; bottom: 18px; width: 470px; padding: 18px 24px 20px; gap: 6px; border-radius: 18px; background: rgba(14, 32, 86, .62); box-shadow: 0 10px 26px rgba(10, 25, 70, .25); }
+.pm15 .mtr .tx .k { background: #22D3EE; color: #0B2466; font-size: 16px; padding: 5px 14px; }
+.pm15 .mtr .tx b { color: #FFFFFF; font-size: 24px; }
+.pm15 .mtr .tx b br { display: none; }
+.pm15 .mtr .tx span { color: #E6EEFF; font-size: 19px; }
+.pm15 .mtr .tx em { color: #7FE6F5; }
+"""
+secs['s-proof2'] = secs['s-proof2'].replace('<b>㈜케이에이치메디케어<br>고결 대표</b>', '<b>㈜케이에이치메디케어 고결 대표</b>', 1)
+
+_s = secs['s-team']
+_s = re.sub(r'\s*<li><div class="ph"><img src="media/m-han-wj.webp".*?</li>', '', _s, count=1, flags=re.S)
+_s = re.sub(r'\s*<li><div class="ph"><img src="media/team-han-yerin.webp".*?</li>', '', _s, count=1, flags=re.S)
+_s = re.sub(r'\s*<li><div class="ph"><img src="media/m-han-b.webp".*?</li>', '', _s, count=1, flags=re.S)
+_s = _s.replace('<span>서버 · 데이터베이스</span>', '<span>서버 · 데이터베이스 · 데이터 보안</span>', 1)
+_s = _s.replace('<span>AI · 펌웨어 · 3D 설계 · 서버 · SW 검증</span>', '<span>AI · 펌웨어 · 서버 · 데이터 보안</span>', 1)
+_s = re.sub(r'<p>개발팀은 .*?</p>', '<p>개발팀은 정익상이 알고리즘과 펌웨어를, 최이지가 서버와 데이터베이스, 데이터 보안을 맡고, 임상팀은 김은강이 임상병리 관점의 실증 설계를, 원광대 간호학과가 현장 피드백과 모의 임상을 함께합니다.</p>', _s, count=1, flags=re.S)
+assert '한우진' not in _s and '한예린' not in _s and '한별' not in _s
+secs['s-team'] = _s
+STARTUP_CSS += r"""
+#s-team .s18g { grid-template-columns: 1fr 1fr; }
+#s-team .s18g .ph { width: 190px; height: 190px; }
+"""
+_s = secs['s-a3']
+_s = re.sub(r'\s*<div class="pp"><img src="media/m-han-b.webp".*?</div></div>', '', _s, count=1, flags=re.S)
+_s = re.sub(r'\s*<div><img src="media/m-han-wj.webp".*?</span></div>', '', _s, count=1, flags=re.S)
+_s = _s.replace('<span>서버 · DB<br>대시보드 연동</span>', '<span>서버 · DB · 데이터 보안<br>대시보드 연동</span>', 1)
+assert '한우진' not in _s and '한별' not in _s
+secs['s-a3'] = _s
+STARTUP_CSS += "#s-a3 .a3m .mm { grid-template-columns: repeat(3, 1fr); }\n"
+STARTUP_CSS += r"""
+#s-a3 .a3m .mm > div { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+#s-a3 .a3m .mm img { width: 132px; height: 132px; }
+#s-a3 .a3m .mm b { font-size: 34px; }
+#s-a3 .a3m .mm span { font-size: 19px; line-height: 1.45; }
+"""
+secs['s-a3'] = secs['s-a3'].replace('<span>서버 · DB · 데이터 보안<br>대시보드 연동</span>', '<span>서버 · DB<br>데이터 보안 · 대시보드</span>', 1)
+
+# ───────── round 20: 팀 페이지 분류 세분화(개발팀 · 임상팀 · 협력 기관 · 업체) · 부록 A3 삭제 ─────────
+_BLD = '<svg viewBox="0 0 48 48"><path d="M8 42V14l14-6v34"/><path d="M22 42V18l18 6v18"/><path d="M4 42h40"/><path d="M13 18h4M13 25h4M13 32h4M28 27h6M28 34h6"/></svg>'
+_s = secs['s-team']
+_s = re.sub(r'\s*<li class="co">.*?</li>', '', _s, count=1, flags=re.S)
+_s = _s.replace('<span>임상병리 · 간호 협력 · 실증</span>', '<span>임상병리 · 실증</span>', 1)
+_s = re.sub(r'(<div class="grp cli">.*?</ul></div>)', r'''\1
+      <div class="grp prt"><p class="gh"><b>협력 기관 · 업체</b><span>의료 실증 · 유통 · 공급</span></p><ul>
+        <li class="co"><div class="ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 협업"></div><p class="r">의료 실증</p><b>원광대 간호학과</b><span>현장 피드백 · 모의 임상</span></li>
+        <li class="biz"><div class="ph">''' + _BLD + '''<i>CN</i></div><p class="r">공급 약정</p><b>㈜씨엔</b><span>물품공급 5,100만 원</span></li>
+        <li class="biz"><div class="ph">''' + _BLD + '''<i>SKMNM</i></div><p class="r">구매의향 MOU</p><b>㈜에스케이엠엔엠</b><span>유통 · 판로 5,000만 원</span></li>
+      </ul></div>''', _s, count=1, flags=re.S)
+_s = re.sub(r'<p>개발팀은 .*?</p>', '<p>개발팀은 정익상이 알고리즘과 펌웨어를, 최이지가 서버와 데이터베이스, 데이터 보안을 맡고, 임상팀은 김은강이 임상병리 관점의 실증 설계를 맡습니다.</p><p>협력 기관으로는 원광대 간호학과가 현장 피드백과 모의 임상을, 유통사 씨엔과 에스케이엠엔엠이 공급과 판로를 함께합니다.</p>', _s, count=1, flags=re.S)
+secs['s-team'] = _s
+STARTUP_CSS += r"""
+#s-team .s18g { grid-template-columns: 2fr 1.3fr 3fr; gap: 28px; }
+#s-team .s18g .grp { padding: 22px 26px 24px; }
+#s-team .s18g .gh { font-size: 21px; gap: 12px; white-space: nowrap; }
+#s-team .s18g .gh b { font-size: 24px; }
+#s-team .s18g .ph { width: 172px; height: 172px; }
+#s-team .s18g li b { font-size: 30px; white-space: nowrap; }
+#s-team .s18g li span { white-space: nowrap; }
+#s-team .s18g .grp.prt { background: #FFF6EC; border-color: #F8D9B4; }
+#s-team .s18g .prt .gh b { background: #EA580C; }
+#s-team .s18g .prt .r { color: #C2410C; }
+#s-team .s18g .prt li b { font-size: 25px; }
+#s-team .s18g .biz .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: linear-gradient(150deg, #F97316, #C2410C); }
+#s-team .s18g .biz .ph svg { width: 58px; height: 58px; fill: none; stroke: #FFFFFF; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+#s-team .s18g .biz .ph i { font-style: normal; font-size: 19px; font-weight: 900; letter-spacing: .06em; color: #FFFFFF; }
+"""
+# 부록 A3(팀원 역할 · 협력 관계도) 삭제 → 시군별 수치 부록은 A3
+ORDER = [o for o in ORDER if o[0] != 's-a3']
+secs['s-jba'] = secs['s-jba'].replace('Appendix A4', 'Appendix A3').replace('<p class="pg">A4</p>', '<p class="pg">A3</p>')
+secs['s-jb'] = secs['s-jb'].replace('부록 A4', '부록 A3')
