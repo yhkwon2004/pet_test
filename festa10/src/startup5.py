@@ -915,3 +915,156 @@ STARTUP_CSS += r"""
 #s-price .q4 b { font-size: 150px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: #1D4ED8; }
 #s-price .q4 span { font-size: 24px; font-weight: 700; color: var(--ink2); line-height: 1.4; }
 """
+
+# ───────── round 15: 13 · 간호학과 협력 학습 + 전남대학교 동물병원 실증 (sketch layout) ─────────
+_CK = '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M15 24l6 6 12-13"/></svg>'
+secs['s-exp'] = '''<section class="slide" id="s-exp" data-sec="6" data-title="간호학과 협력 학습 · 전남대학교 동물병원 실증 — 250회 → 2만 회">
+  <div class="frame">
+    <p class="crumb"><span class="kk">Chapter 06</span><b>검증 · 성과</b>간호학과 협력 학습 · 동물 임상 실증</p>
+    <h2 class="ttl">간호학과와 함께 학습하고, <em>동물 임상</em>에서 먼저 검증합니다</h2>
+    <div class="ex13"><div class="e3b">
+      <div class="e3l">
+        <p class="e3tg"><i>01</i>간호학과 협력 · 알고리즘 학습</p>
+        <figure class="e3ph"><img src="media/team-lab.webp" alt="원광대학교 간호학과 학생들과 함께한 실험 — 테이블 위 INFU RETRO 모듈"><figcaption>원광대 간호학과 학생들과 함께한 실험</figcaption></figure>
+        <div class="e3st">
+          <div><b>30<small>종</small></b><span>약물 테스트</span></div>
+          <div><b>2,000<small>시간</small></b><span>모의 마네킹 강화학습</span></div>
+        </div>
+      </div>
+      <div class="e3r">
+        <p class="e3tg"><i>02</i>동물 임상 실증 · 진행 예정</p>
+        <figure class="e3ph jv"><img src="media/jnu-vet.webp" alt="전남대학교 동물병원 앞에서 든 INFU RETRO 모듈"><figcaption>전남대학교 동물병원</figcaption></figure>
+        <div class="e3ct"><div><span>현재 검증</span><b class="a">250<small>회</small></b></div><svg class="ar" viewBox="0 0 90 30"><path d="M4 15h74M64 4l14 11-14 11"/></svg><div><span>실증 목표</span><b class="g">20,000<small>회</small></b></div></div>
+        <div class="e3ck">
+          <p class="e3cl">실증에서 확인할 것</p>
+          <div><i>''' + _CK + '''</i><p><b>간호사 순회 시간 감소</b><span>실제 업무가 줄어드는지 · 효용성 체크</span></p></div>
+          <div><i>''' + _CK + '''</i><p><b>미탐지 · 오류 대응</b><span>놓친 이상과 조치 과정 · 문제 체크</span></p></div>
+        </div>
+      </div>
+    </div>
+    <p class="pill-n e3q">간호학과와 학습한 알고리즘을 <em>동물 임상에서 먼저 검증</em>하고, 사람 병상으로 넓힙니다</p></div>
+    <p class="pg">13</p>
+  </div>
+  <div class="note" hidden><p>이 알고리즘은 원광대 간호학과와 함께 학습시켰습니다. 모의 마네킹으로 2,000시간 강화학습을 하고, 약물 30종으로 테스트했습니다.</p><p>검증은 동물 임상에서 먼저 합니다. 지금까지 250회를 검증했고, 전남대학교 동물병원에서 2만 회를 목표로 실증할 예정입니다. 여기서 미탐지 같은 오류에 어떻게 대응하는지, 간호사 순회 시간이 실제로 줄어드는지를 확인합니다.</p></div>
+</section>'''
+STARTUP_CSS += r"""
+.ex13 { position: absolute; left: 96px; right: 96px; top: 222px; bottom: 76px; display: flex; flex-direction: column; gap: 28px; }
+.ex13 .e3b { flex: 1; min-height: 0; display: grid; grid-template-columns: 860px 1fr; gap: 60px; }
+.ex13 .e3l, .ex13 .e3r { display: flex; flex-direction: column; min-height: 0; }
+.ex13 .e3r { border-left: 3px solid #DCE4F3; padding-left: 60px; }
+.ex13 .e3tg { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: 26px; font-weight: 800; color: var(--nv); letter-spacing: -.01em; }
+.ex13 .e3tg i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #1D4ED8; color: #FFFFFF; font-size: 20px; }
+.ex13 .e3ph { margin: 0; position: relative; overflow: hidden; border-radius: 22px; flex: 1; min-height: 0; }
+.ex13 .e3ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.ex13 .e3ph.jv { flex: 0 0 330px; }
+.ex13 .e3ph.jv img { object-position: 50% 30%; }
+.ex13 .e3ph figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 18px; border-radius: 99px; background: #1E3A8A; color: #FFFFFF; font-size: 19px; font-weight: 700; }
+.ex13 .e3st { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; }
+.ex13 .e3st > div { display: flex; align-items: baseline; gap: 16px; }
+.ex13 .e3st > div + div { border-left: 3px solid #DCE4F3; padding-left: 36px; }
+.ex13 .e3st b { font-size: 68px; font-weight: 800; letter-spacing: -.04em; color: #1D4ED8; line-height: 1; }
+.ex13 .e3st b small, .ex13 .e3ct b small { font-size: .42em; font-weight: 700; margin-left: 4px; letter-spacing: 0; }
+.ex13 .e3st span { font-size: 23px; font-weight: 700; color: var(--ink2); }
+.ex13 .e3ct { display: flex; align-items: center; gap: 26px; margin: 22px 0 8px; }
+.ex13 .e3ct span { display: block; font-size: 20px; font-weight: 700; color: var(--ink3, #6B7A99); margin-bottom: 4px; }
+.ex13 .e3ct b { font-size: 64px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.ex13 .e3ct b.a { color: #94A3C4; }
+.ex13 .e3ct b.g { color: #1D4ED8; }
+.ex13 .e3ct .ar { width: 90px; height: 30px; fill: none; stroke: #1D4ED8; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; margin-top: 26px; }
+.ex13 .e3ck { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: auto; padding-top: 20px; border-top: 1.5px solid #E3E9F4; }
+.ex13 .e3ck > div { display: flex; gap: 14px; align-items: flex-start; }
+.ex13 .e3ck i svg { width: 40px; height: 40px; fill: none; stroke: #1D4ED8; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.ex13 .e3ck p { margin: 0; }
+.ex13 .e3ck b { display: block; font-size: 25px; font-weight: 800; color: var(--nv); letter-spacing: -.02em; }
+.ex13 .e3ck span { display: block; margin-top: 6px; font-size: 19px; color: var(--ink2); line-height: 1.4; }
+.ex13 .e3cl { grid-column: 1 / -1; margin: 0 0 -8px; font-size: 20px; font-weight: 800; color: #1D4ED8; letter-spacing: .02em; }
+.e3q { margin: 0; flex: 0 0 76px; text-align: center; }
+"""
+
+# ───────── round 16: 13 하단 = 두 문제 → 동물병원 임상 검증 수렴 도식 · 순서 이동(논문 → 알고리즘 뒤, MOU → 실증 뒤) ─────────
+_s = secs['s-exp']
+_s = re.sub(r'<div class="e3ck">.*?</div>\s*</div>\s*</div>\s*</div>\s*(?=<p class="pill-n e3q">)', '''<div class="e3cv">
+          <svg class="cvl" viewBox="0 0 745 250"><path d="M140 104 V164 H270"/><path d="M256 151 L272 164 L256 177"/><path d="M605 104 V164 H475"/><path d="M489 151 L473 164 L489 177"/></svg>
+          <div class="cvb b1"><span>효용성 체크</span><b>간호사 순회 시간 감소</b></div>
+          <div class="cvb b2"><span>문제 체크</span><b>미탐지 · 오류 대응</b></div>
+          <div class="cvc"><svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6.5 17.5-15 21-8.5-3.5-15-11-15-21V11z"/><path d="M16.5 24l5.5 5.5 10-11"/></svg><b>동물병원<br>임상 검증</b></div>
+        </div>
+      </div>
+    </div>
+    ''', _s, count=1, flags=re.S)
+secs['s-exp'] = _s
+STARTUP_CSS += r"""
+.ex13 .e3ph.jv { flex: 0 0 248px; }
+.ex13 .e3ct { margin: 16px 0 0; }
+.ex13 .e3ct b { font-size: 56px; }
+.ex13 .e3cv { position: relative; width: 745px; height: 250px; margin-top: auto; }
+.ex13 .e3cv .cvl { position: absolute; inset: 0; width: 745px; height: 250px; fill: none; stroke: #94A3C4; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ex13 .cvb { position: absolute; top: 0; width: 290px; height: 104px; border-radius: 14px; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center; padding: 0 24px; box-shadow: 0 12px 26px rgba(17, 40, 110, .18); }
+.ex13 .cvb.b1 { left: 0; background: #1D4ED8; }
+.ex13 .cvb.b2 { right: 0; background: #EA580C; }
+.ex13 .cvb span { font-size: 18px; font-weight: 700; opacity: .85; }
+.ex13 .cvb b { font-size: 27px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; white-space: nowrap; }
+.ex13 .cvc { position: absolute; left: 50%; bottom: 0; width: 172px; height: 172px; margin-left: -86px; border-radius: 50%; background: #1E3A8A; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 14px 30px rgba(17, 40, 110, .25); }
+.ex13 .cvc svg { width: 44px; height: 44px; fill: none; stroke: #7DD3FC; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.ex13 .cvc b { font-size: 22px; font-weight: 800; text-align: center; line-height: 1.3; }
+"""
+
+# order: 논문 · 특허 → 알고리즘 다음 / MOU → 동물 임상 실증 다음
+_ids = [o[0] for o in ORDER]
+_sec = dict(ORDER)
+_main = [i for i in _ids if _sec[i] != 13 and i not in ('s-paper', 's-deal')]
+_main.insert(_main.index('s-a4') + 1, 's-paper')
+_main.insert(_main.index('s-exp') + 1, 's-deal')
+_sec['s-paper'] = 5; _sec['s-deal'] = 6
+ORDER = [(i, _sec[i]) for i in _main] + [(i, 13) for i in _ids if _sec[i] == 13]
+secs['s-paper'] = secs['s-paper'].replace('data-sec="6"', 'data-sec="5"', 1).replace('Chapter 06</span><b>검증 · 성과</b>', 'Chapter 05</span><b>기술 소개</b>', 1)
+secs['s-deal'] = secs['s-deal'].replace('data-sec="8"', 'data-sec="6"', 1).replace('Chapter 08</span><b>MOU · LOI</b>', 'Chapter 06</span><b>검증 · 성과</b>', 1)
+for _sid, _a, _b in [('s-plan', '09', '08'), ('s-impact', '10', '09'), ('s-team', '11', '10')]:
+    secs[_sid] = secs[_sid].replace(f'Chapter {_a}</span>', f'Chapter {_b}</span>', 1)
+secs['s-a5'] = secs['s-a5'].replace('<p>그래서 느리다, 빠르다가 아니라', '<p>이 알고리즘으로 느리다, 빠르다가 아니라', 1)
+secs['s-deal'] = secs['s-deal'].replace('<p>시장의 필요는 실제 협약으로 이어졌습니다.', '<p>현장의 필요는 실제 협약으로도 이어졌습니다.', 1)
+
+# ───────── round 17: 13 · 좌측 수치를 사진 아래 띠로 정돈 · 동물병원 사진은 제품을 든 손이 보이게 ─────────
+_s = secs['s-exp']
+_s = re.sub(r'<div class="e3st">.*?</div>\s*</div>\s*</div>', '''<div class="e3st">
+          <div><span>약물 테스트</span><b>30<small>종</small></b></div>
+          <div><span>모의 마네킹 강화학습</span><b>2,000<small>시간</small></b></div>
+        </div>
+      </div>''', _s, count=1, flags=re.S)
+_s = re.sub(r'<figure class="e3ph jv">.*?</figure>\s*<div class="e3ct">.*?</div></div>', '''<div class="e3r1">
+          <figure class="e3ph jv"><img src="media/jnu-vet.webp" alt="전남대학교 동물병원 앞에서 손에 든 INFU RETRO 모듈"><figcaption>전남대학교 동물병원</figcaption></figure>
+          <div class="e3ct"><div><span>현재 검증</span><b class="a">250<small>회</small></b></div><svg class="ar" viewBox="0 0 30 52"><path d="M15 4v42M5 34l10 12 10-12"/></svg><div><span>실증 목표</span><b class="g">20,000<small>회</small></b></div></div>
+        </div>''', _s, count=1, flags=re.S)
+_s = _s.replace('<svg class="cvl" viewBox="0 0 745 250"><path d="M140 104 V164 H270"/><path d="M256 151 L272 164 L256 177"/><path d="M605 104 V164 H475"/><path d="M489 151 L473 164 L489 177"/></svg>',
+                '<svg class="cvl" viewBox="0 0 745 200"><path d="M140 86 V130 H290"/><path d="M276 117 L292 130 L276 143"/><path d="M605 86 V130 H455"/><path d="M469 117 L453 130 L469 143"/></svg>', 1)
+secs['s-exp'] = _s
+STARTUP_CSS += r"""
+.ex13 .e3l .e3ph { border-radius: 22px 22px 0 0; }
+.ex13 .e3st { margin: 0; display: grid; grid-template-columns: 1fr 1fr; background: #FFFFFF; border: 1.5px solid #E3E9F4; border-top: 0; border-radius: 0 0 22px 22px; padding: 22px 0 24px; box-shadow: 0 12px 28px rgba(17, 40, 110, .06); }
+.ex13 .e3st > div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ex13 .e3st > div + div { border-left: 2px solid #E3E9F4; padding-left: 0; }
+.ex13 .e3st span { font-size: 21px; font-weight: 700; color: var(--ink2); }
+.ex13 .e3st b { font-size: 62px; }
+.ex13 .e3r1 { display: flex; gap: 40px; flex: 0 0 384px; }
+.ex13 .e3ph.jv { flex: 0 0 410px; height: 384px; }
+.ex13 .e3ph.jv img { object-position: 50% 50%; }
+.ex13 .e3ct { flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; margin: 0; }
+.ex13 .e3ct .ar { width: 30px; height: 52px; margin: 0 0 0 18px; }
+.ex13 .e3ct b { font-size: 60px; }
+.ex13 .e3cv { height: 200px; }
+.ex13 .e3cv .cvl { height: 200px; }
+.ex13 .cvb { height: 86px; }
+.ex13 .cvc { width: 140px; height: 140px; margin-left: -70px; gap: 4px; }
+.ex13 .cvc svg { width: 34px; height: 34px; }
+.ex13 .cvc b { font-size: 19px; }
+"""
+STARTUP_CSS += r"""
+.ex13 .e3r1 { gap: 30px; }
+.ex13 .e3ph.jv { flex: 0 0 470px; }
+.ex13 .e3ph.jv img { object-position: 0% 100%; }
+.ex13 .e3ph.jv figcaption { left: auto; right: 16px; }
+"""
+STARTUP_CSS += r"""
+.ex13 .e3ct > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ex13 .e3ct span { margin: 0; }
+"""
