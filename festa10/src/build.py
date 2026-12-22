@@ -3,7 +3,8 @@
 import re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', '..', 'festa', 'index.html')
-DST = os.path.join(HERE, '..', 'index.html')
+DECK7 = os.environ.get('DECK') == '7'   # DECK=7 python3 build.py → ../../festa7/index.html (7분판)
+DST = os.path.join(HERE, '..', '..', 'festa7', 'index.html') if DECK7 else os.path.join(HERE, '..', 'index.html')
 h = open(SRC, encoding='utf-8').read()
 
 head = h[:h.index('<section ')]
@@ -222,6 +223,8 @@ exec(open(os.path.join(HERE, 'startup2.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup3.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup4.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup5.py'), encoding='utf-8').read())
+if DECK7:
+    exec(open(os.path.join(HERE, 'startup7.py'), encoding='utf-8').read())
 out, n = [], 0
 for sid, sec in ORDER:
     s = re.sub(r'data-sec="\d+"', f'data-sec="{sec}"', secs[sid], count=1)
@@ -330,5 +333,7 @@ if 'STEP_JS' in globals():
     tail = tail.replace('fit(); show(fromHash());', STEP_JS + '  fit(); show(fromHash());', 1)
     tail = tail.replace("e.preventDefault(); show(cur + 1);", "e.preventDefault(); next();", 1).replace("e.preventDefault(); show(cur - 1);", "e.preventDefault(); prev();", 1)
     tail = tail.replace("show(cur + (e.clientX > innerWidth / 3 ? 1 : -1));", "e.clientX > innerWidth / 3 ? next() : prev();", 1)
+if DECK7:
+    head = head.replace('10분 발표', '7분 발표')
 open(DST, 'w', encoding='utf-8').write(head + '\n'.join(out) + tail)
 print('slides', len(out), 'main', n, 'time', sum(TIMES.values()))
