@@ -1,4 +1,28 @@
-# INFU RETRO IR — 레퍼런스 스타일 (WON SHOT)
+# INFU RETRO · INFUTECH 발표 자료 모음
+
+INFUTECH(INFU RETRO — 쓰던 링거폴대에 끼우는 수액 이상 감지 모듈)의 **대회별 발표 자료를 한 저장소에서** 관리합니다.
+이전 버전도 모두 이 저장소 링크 하나로 볼 수 있습니다. 폴더마다 `index.html`(브라우저로 여는 웹 발표, ←/→ 이동)과 `export/`(PowerPoint 등)가 있습니다.
+
+## 대회별 자료
+
+| 대회 · 용도 | 폴더 | 분량 | 내려받기 |
+|---|---|---|---|
+| **AI-AX 전문가 과정 해커톤 및 성과공유회** · 4팀 INFUTECH | [`hackathon/`](https://github.com/yhkwon2004/pet_test/tree/main/hackathon) | 4분 · 17장 | [이미지형 PPTX](<hackathon/export/4팀_INFUTECH_해커톤발표_이미지형.pptx>) |
+| **2026 호남 · 제주권 대학생 창업경진대회** · 7분 발표 | [`festa7/`](https://github.com/yhkwon2004/pet_test/tree/main/festa7) | 7분 · 본편 18장 + 부록 | [이미지형](<festa7/export/WONSHOT_7분발표_이미지형.pptx>) · [편집형](<festa7/export/WONSHOT_7분발표_편집형.pptx>) · [대본](<festa7/export/WONSHOT_7분발표_대본.md>) |
+| 10분 발표판 (TEAM WON SHOT) | [`festa10/`](https://github.com/yhkwon2004/pet_test/tree/main/festa10) | 10분 · 본편 26장 + 부록 | [이미지형](<festa10/export/WONSHOT_10분발표_이미지형.pptx>) · [편집형](<festa10/export/WONSHOT_10분발표_편집형.pptx>) · [대본](<festa10/export/WONSHOT_10분발표_대본.md>) · [4분 피칭 대본](<festa10/export/WONSHOT_4분피칭_대본.md>) · 시연 · 알고리즘 영상 |
+| 2026 공학페스티벌 (E² FESTA) | [`festa/`](https://github.com/yhkwon2004/pet_test/tree/main/festa) | — | [이미지형](<festa/export/INFUTECH_공학페스티벌.pptx>) · [편집형](<festa/export/INFUTECH_공학페스티벌_편집형.pptx>) |
+| 2026 캡스톤 디자인 | [`capstone/`](https://github.com/yhkwon2004/pet_test/tree/main/capstone) | — | [이미지형](<capstone/export/INFUTECH_2026캡스톤디자인.pptx>) · [편집형](<capstone/export/INFUTECH_2026캡스톤디자인_편집형.pptx>) |
+| IR 덱 · 반려동물(동물병원) 버전 (WON SHOT) | 저장소 루트 [`index.html`](index.html) | 10분 · 본편 23장 + 부록 | [이미지형](<export/INFU-RETRO_IR_WON-SHOT.pptx>) · [편집형](<export/INFU-RETRO_IR_WON-SHOT_editable.pptx>) · 자세한 구성은 아래 |
+| 제품 소개 영상 | [`promo/`](https://github.com/yhkwon2004/pet_test/tree/main/promo) | — | `promo/export/` |
+| 2026 NEXT WAVE-UP 피치덱 | 별도 저장소 [`ppt_infu_wave_up`](https://github.com/yhkwon2004/ppt_infu_wave_up) | — | 웹: https://ppt-infu-wave-up.vercel.app |
+
+- `festa10` · `festa7` · `hackathon`은 같은 원본(`festa10/src/build.py`)에서 만듭니다: `python3 build.py`(10분) · `DECK=7 python3 build.py`(7분) · `DECK=H python3 build.py`(해커톤). 사진 · 영상은 `festa10/media/`를 함께 씁니다.
+- PPTX 다시 만들기: `node scripts/build-pptx-image.cjs <폴더> <out.pptx>`(이미지형) · `node scripts/build-pptx-editable.cjs <폴더> <out.pptx>`(편집형). 필요 패키지: `npm i playwright pptxgenjs sharp jszip`.
+- 공개 저장소라 팀원 개인 연락처 · 학번이 든 신청서는 올리지 않았고, 해커톤판의 김경원 사진은 실루엣으로 바꿔 두었습니다(발표용 원본은 따로 보관).
+
+---
+
+## 루트 IR 덱 — INFU RETRO IR · 레퍼런스 스타일 (WON SHOT)
 
 반려동물 수액 이상감지 모듈 **INFU RETRO**의 IR 웹 덱입니다. `index.html` 한 파일로 열리고, 대본 기준 10분입니다.
 
@@ -6,7 +30,7 @@
 - 근거: 각 장 하단 출처 · 계약서 · 기사 캡처 · 시험 사진 · 논문 원문 이미지
 - 발표 노트: 각 장 `<div class="note">` (화면의 노트 버튼)
 
-## 구성 (본편 23장 + 부록 A1–A12)
+### 구성 (본편 23장 + 부록 A1–A12)
 
 | # | 장 | 핵심 |
 |---|---|---|
@@ -44,17 +68,17 @@
 | A10 | 부록 · 논문 원문 | 우수논문 첫 페이지 · 본문 |
 | A11–A12 | 부록 · 하드웨어 | 하중센서 모듈 · PCB(60×35mm · ADS1232 · ESP32) · 모듈 구성도 · 시제품과 팀 |
 
-## 보기
+### 보기
 
 `index.html`을 브라우저로 열면 됩니다(←/→ 이동). 정적 파일이라 서버가 필요 없습니다.
 
-## 스크립트
+### 스크립트
 
 - `scripts/script-time.py` — 대본 음절 수 · 장별 시간
 - `scripts/subset-font.py` — 사용 글자만 담은 Pretendard 서체를 `index.html`에 내장
 - `scripts/charts.py` — 차트 SVG 생성(일부 장에서 사용)
 
-## PowerPoint
+### PowerPoint
 
 `export/INFU-RETRO_IR_WON-SHOT.pptx` — 웹 덱 27장을 그대로 담은 16:9 파일(시연 영상 2개 자동 재생 · 발표 노트에 대본). 다시 만들려면:
 

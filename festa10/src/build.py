@@ -4,7 +4,8 @@ import re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', '..', 'festa', 'index.html')
 DECK7 = os.environ.get('DECK') == '7'   # DECK=7 python3 build.py → ../../festa7/index.html (7분판)
-DST = os.path.join(HERE, '..', '..', 'festa7', 'index.html') if DECK7 else os.path.join(HERE, '..', 'index.html')
+DECKH = os.environ.get('DECK') == 'H'   # DECK=H python3 build.py → ../../hackathon/index.html (해커톤 4분판)
+DST = os.path.join(HERE, '..', '..', 'festa7', 'index.html') if DECK7 else os.path.join(HERE, '..', '..', 'hackathon', 'index.html') if DECKH else os.path.join(HERE, '..', 'index.html')
 h = open(SRC, encoding='utf-8').read()
 
 head = h[:h.index('<section ')]
@@ -225,6 +226,8 @@ exec(open(os.path.join(HERE, 'startup4.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, 'startup5.py'), encoding='utf-8').read())
 if DECK7:
     exec(open(os.path.join(HERE, 'startup7.py'), encoding='utf-8').read())
+if DECKH:
+    exec(open(os.path.join(HERE, 'startup_hack.py'), encoding='utf-8').read())
 out, n = [], 0
 for sid, sec in ORDER:
     s = re.sub(r'data-sec="\d+"', f'data-sec="{sec}"', secs[sid], count=1)
@@ -326,9 +329,9 @@ CSS = '''
 .rd10 .st li::before { top: 15px; }
 '''
 head = head.replace('</style>', CSS + STARTUP_CSS + '</style>', 1)
-head = head.replace('<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 2026 공학페스티벌</title>', '<title>TEAM WON SHOT — 지능형 수액 모니터링 링거 폴대 · 10분 발표</title>')
-tail = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '검증 · 성과', '시장 · 비즈니스 모델', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];", tail, count=1, flags=re.S)
-tail = re.sub(r"const APPX = \d+;", "const APPX = 13;", tail, count=1)
+head = head.replace('<title>INFUTECH — 지능형 수액 모니터링 링거 폴대 · 2026 공학페스티벌</title>', '<title>4팀 INFUTECH — INFU RETRO · AI-AX 전문가 과정 해커톤 및 성과공유회</title>' if DECKH else '<title>TEAM WON SHOT — 지능형 수액 모니터링 링거 폴대 · 10분 발표</title>')
+tail = re.sub(r"const SECTIONS = \[.*?\];", ("const SECTIONS = ['표지', '문제 배경', '현장 인터뷰 · 데이터', '서비스 시연', '기능 설명', '알고리즘 검증', '차별점 · 기대효과', '팀 소개', '마무리', '부록'];" if DECKH else "const SECTIONS = ['표지', '문제 배경', '기존 장비의 한계', '솔루션 소개', '제품 시연', '기술 소개', '검증 · 성과', '시장 · 비즈니스 모델', 'MOU · LOI', '진입 계획', '기대효과', '팀 소개', '마무리', '부록'];"), tail, count=1, flags=re.S)
+tail = re.sub(r"const APPX = \d+;", "const APPX = 9;" if DECKH else "const APPX = 13;", tail, count=1)
 if 'STEP_JS' in globals():
     tail = tail.replace('fit(); show(fromHash());', STEP_JS + '  fit(); show(fromHash());', 1)
     tail = tail.replace("e.preventDefault(); show(cur + 1);", "e.preventDefault(); next();", 1).replace("e.preventDefault(); show(cur - 1);", "e.preventDefault(); prev();", 1)
