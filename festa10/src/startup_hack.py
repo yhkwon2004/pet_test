@@ -1,4 +1,4 @@
-# AI-AX 전문가 과정 해커톤 및 성과공유회 · 4팀 INFUTECH 발표(17장, 4:00).
+# AI-AX 전문가 과정 해커톤 및 성과공유회 · 4팀 INFUTECH 발표(본편 17장, 4:00 + 부록 A1–A15).
 # DECK=H python3 build.py → ../../hackathon/index.html (startup5 다음에 exec). 공개 저장소판은 김경원 사진 대신 실루엣.
 def rep(sid, a, b):
     assert secs[sid].count(a) == 1, (sid, a[:70])
@@ -289,3 +289,17 @@ STARTUP_CSS += '''
 .dt4-q { position: absolute; left: 96px; right: 96px; top: 896px; }
 .dt4-q em { font-style: normal; color: var(--cy); }
 '''
+
+# ── 부록 A1–A15 (질의응답용 · 시간에 넣지 않음) ──
+APPXH = ['s-market', 's-price', 's-cost', 's-bmcost', 's-bm', 's-a2', 's-plan', 's-deal', 's-proof', 's-proof2', 's-impact',
+         's-product', 's-nurse', 's-safety', 's-jba']
+for _i, _sid in enumerate(APPXH, 1):
+    _k = f'A{_i}'
+    _m = re.search(r'<p class="crumb">(?:<span class="kk">[^<]*</span>)?<b>[^<]*</b>(.*?)</p>', secs[_sid], re.S)
+    kick(_sid, f'Appendix {_k}', '부록', _m.group(1))
+    secs[_sid] = re.sub(r'<p class="pg"([^>]*)>[^<]*</p>', lambda mm: f'<p class="pg"{mm.group(1)}>{_k}</p>', secs[_sid], count=1)
+    if not re.search(r'class="slide[^"]*\bax\b', secs[_sid]):
+        secs[_sid] = re.sub(r'class="slide(?=[ "])', 'class="slide ax', secs[_sid], count=1)
+    secs[_sid] = re.sub(r'<div class="note" hidden>.*?</div>', '<div class="note" hidden></div>', secs[_sid], count=1, flags=re.S)
+    assert 'WON SHOT' not in secs[_sid], _sid
+ORDER = ORDER + [(k, 9) for k in APPXH]

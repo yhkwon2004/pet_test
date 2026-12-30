@@ -7,7 +7,7 @@ INFUTECH(INFU RETRO — 쓰던 링거폴대에 끼우는 수액 이상 감지 �
 
 | 대회 · 용도 | 폴더 | 분량 | 내려받기 |
 |---|---|---|---|
-| **AI-AX 전문가 과정 해커톤 및 성과공유회** · 4팀 INFUTECH | [`hackathon/`](https://github.com/yhkwon2004/pet_test/tree/main/hackathon) | 4분 · 17장 | [이미지형 PPTX](<hackathon/export/4팀_INFUTECH_해커톤발표_이미지형.pptx>) |
+| **AI-AX 전문가 과정 해커톤 및 성과공유회** · 4팀 INFUTECH | [`hackathon/`](https://github.com/yhkwon2004/pet_test/tree/main/hackathon) | 4분 · 본편 17장 + 부록 A1–A15 | [이미지형 PPTX](<hackathon/export/4팀_INFUTECH_해커톤발표_이미지형.pptx>) |
 | **2026 호남 · 제주권 대학생 창업경진대회** · 7분 발표 | [`festa7/`](https://github.com/yhkwon2004/pet_test/tree/main/festa7) | 7분 · 본편 18장 + 부록 | [이미지형](<festa7/export/WONSHOT_7분발표_이미지형.pptx>) · [편집형](<festa7/export/WONSHOT_7분발표_편집형.pptx>) · [대본](<festa7/export/WONSHOT_7분발표_대본.md>) |
 | 10분 발표판 (TEAM WON SHOT) | [`festa10/`](https://github.com/yhkwon2004/pet_test/tree/main/festa10) | 10분 · 본편 26장 + 부록 | [이미지형](<festa10/export/WONSHOT_10분발표_이미지형.pptx>) · [편집형](<festa10/export/WONSHOT_10분발표_편집형.pptx>) · [대본](<festa10/export/WONSHOT_10분발표_대본.md>) · [4분 피칭 대본](<festa10/export/WONSHOT_4분피칭_대본.md>) · 시연 · 알고리즘 영상 |
 | 2026 공학페스티벌 (E² FESTA) | [`festa/`](https://github.com/yhkwon2004/pet_test/tree/main/festa) | — | [이미지형](<festa/export/INFUTECH_공학페스티벌.pptx>) · [편집형](<festa/export/INFUTECH_공학페스티벌_편집형.pptx>) |
